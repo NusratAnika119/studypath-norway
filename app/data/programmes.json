@@ -1,0 +1,1371 @@
+{
+ "checked": "2026-12-23",
+ "level": "master",
+ "note": "English-taught master's programmes, from each university's official programme list.",
+ "programmes": [
+  {
+   "uni": "uio",
+   "name": "Asia and Middle East Studies",
+   "url": "https://www.uio.no/english/studies/programmes/aas-master/index.html",
+   "tags": [
+    "humanities",
+    "languages"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Assessment, Measurement and Evaluation",
+   "url": "https://www.uio.no/english/studies/programmes/assessment-evaluation-master/index.html",
+   "tags": [
+    "education",
+    "data"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Astrophysics",
+   "url": "https://www.uio.no/english/studies/programmes/astrophysics-master/index.html",
+   "tags": [
+    "physics",
+    "space"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Biomaterials for Functional Tissue Reconstruction",
+   "url": "https://www.uio.no/english/studies/programmes/biocompatibility/index.html",
+   "tags": [
+    "biology",
+    "health",
+    "medtech"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Bioscience",
+   "url": "https://www.uio.no/english/studies/programmes/bioscience-master/index.html",
+   "tags": [
+    "biology"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Chemistry",
+   "url": "https://www.uio.no/english/studies/programmes/chemistry-master/index.html",
+   "tags": [
+    "chemistry"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Classical Studies",
+   "url": "https://www.uio.no/english/studies/programmes/classical-studies/index.html",
+   "tags": [
+    "humanities",
+    "history",
+    "languages"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Computational Science",
+   "url": "https://www.uio.no/english/studies/programmes/computational-science-master/index.html",
+   "tags": [
+    "computing",
+    "math",
+    "physics"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Data Science",
+   "url": "https://www.uio.no/english/studies/programmes/datascience-master/index.html",
+   "tags": [
+    "data",
+    "computing",
+    "ai",
+    "math"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Development, Environment and Cultural Change",
+   "url": "https://www.uio.no/english/studies/programmes/ces-master/index.html",
+   "tags": [
+    "development",
+    "environment",
+    "social"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Digitalization in the Health Sector",
+   "url": "https://www.uio.no/english/studies/programmes/digitalization-health-sector-master/index.html",
+   "tags": [
+    "computing",
+    "health"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Economics",
+   "url": "https://www.uio.no/english/studies/programmes/economics-master/index.html",
+   "tags": [
+    "economics"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Education",
+   "url": "https://www.uio.no/english/studies/programmes/education/index.html",
+   "tags": [
+    "education"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Electronics, Informatics and Technology",
+   "url": "https://www.uio.no/english/studies/programmes/electronics-master/index.html",
+   "tags": [
+    "electrical",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Entrepreneurship and Innovation Management",
+   "url": "https://www.uio.no/english/studies/programmes/entrepreneurship-innovation-master/index.html",
+   "tags": [
+    "business",
+    "management",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "European History",
+   "url": "https://www.uio.no/english/studies/programmes/european-history-master/index.html",
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "European Languages",
+   "url": "https://www.uio.no/english/studies/programmes/languages-master/index.html",
+   "tags": [
+    "languages"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "European Master in Health Economics and Management",
+   "url": "https://www.uio.no/english/studies/programmes/hem-master/index.html",
+   "tags": [
+    "health",
+    "economics",
+    "management"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Fluid Mechanics",
+   "url": "https://www.uio.no/english/studies/programmes/mechanics-master/index.html",
+   "tags": [
+    "mechanical",
+    "physics",
+    "math"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Gender Studies",
+   "url": "https://www.uio.no/english/studies/programmes/genderstudies-master/index.html",
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Geosciences",
+   "url": "https://www.uio.no/english/studies/programmes/geosciences-master/index.html",
+   "tags": [
+    "earth",
+    "environment"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Health Economics, Policy and Management",
+   "url": "https://www.uio.no/english/studies/programmes/healthecon-master/index.html",
+   "tags": [
+    "health",
+    "economics",
+    "management"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Healthcare Technology",
+   "url": "https://www.uio.no/english/studies/programmes/healthcare-technology/index.html",
+   "tags": [
+    "medtech",
+    "health",
+    "ai",
+    "electrical"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Human Geography",
+   "url": "https://www.uio.no/english/studies/programmes/human-geography-master/index.html",
+   "tags": [
+    "geography",
+    "social"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Ibsen Studies",
+   "url": "https://www.uio.no/english/studies/programmes/ibsen-master/index.html",
+   "tags": [
+    "humanities",
+    "languages"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Informatics: Design, Use, Interaction",
+   "url": "https://www.uio.no/english/studies/programmes/inf-design-master/index.html",
+   "tags": [
+    "computing",
+    "design"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Informatics: Digital Economy and Leadership",
+   "url": "https://www.uio.no/english/studies/programmes/informatics-leadership-master/index.html",
+   "tags": [
+    "computing",
+    "business",
+    "management"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Informatics: Information Security",
+   "url": "https://www.uio.no/english/studies/programmes/information-security-master/index.html",
+   "tags": [
+    "security",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Informatics: Machine Learning and Artificial Intelligence",
+   "url": "https://www.uio.no/english/studies/programmes/machine-learning-ai/index.html",
+   "tags": [
+    "ai",
+    "data",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Informatics: Programming and Systems Architecture",
+   "url": "https://www.uio.no/english/studies/programmes/informatics-programming-master/index.html",
+   "tags": [
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Informatics: Robotics and Intelligent Systems",
+   "url": "https://www.uio.no/english/studies/programmes/informatics-robotics-master/index.html",
+   "tags": [
+    "robotics",
+    "ai",
+    "electrical",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Information and Communication Technology Law",
+   "url": "https://www.uio.no/english/studies/programmes/ictlaw-master/index.html",
+   "tags": [
+    "law",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "International Community Health",
+   "url": "https://www.uio.no/english/studies/programmes/ichealth-master/index.html",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Linguistics",
+   "url": "https://www.uio.no/english/studies/programmes/linguistics-master/index.html",
+   "tags": [
+    "languages"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Maritime Law",
+   "url": "https://www.uio.no/english/studies/programmes/maritime-master/index.html",
+   "tags": [
+    "law"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Materials Science for Energy and Nanotechnology",
+   "url": "https://www.uio.no/english/studies/programmes/materials-science-master/index.html",
+   "tags": [
+    "energy",
+    "chemistry",
+    "physics"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Mathematics",
+   "url": "https://www.uio.no/english/studies/programmes/mathematics-master/index.html",
+   "tags": [
+    "math"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Modern International and Transnational History",
+   "url": "https://www.uio.no/english/studies/programmes/transnational-history/index.html",
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Multilingualism",
+   "url": "https://www.uio.no/english/studies/programmes/multilingualism-master/index.html",
+   "tags": [
+    "languages"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Music Technology",
+   "url": "https://www.uio.no/english/studies/programmes/mct-master/index.html",
+   "tags": [
+    "music",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "North Sea Energy Law",
+   "url": "https://www.uio.no/english/studies/programmes/nsel-master/index.html",
+   "tags": [
+    "law",
+    "energy"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Nuclear Science",
+   "url": "https://www.uio.no/english/studies/programmes/nuclear-science/index.html",
+   "tags": [
+    "physics",
+    "energy"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Peace, Conflict, and Democracy",
+   "url": "https://www.uio.no/english/studies/programmes/peace-master/index.html",
+   "tags": [
+    "politics",
+    "social"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Philosophy",
+   "url": "https://www.uio.no/english/studies/programmes/philosophy-master/index.html",
+   "tags": [
+    "philosophy"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Physics",
+   "url": "https://www.uio.no/english/studies/programmes/physics-master/index.html",
+   "tags": [
+    "physics"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Psychology",
+   "url": "https://www.uio.no/english/studies/programmes/psychology-master/index.html",
+   "tags": [
+    "psychology"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Public International Law",
+   "url": "https://www.uio.no/english/studies/programmes/pubint-master/index.html",
+   "tags": [
+    "law",
+    "politics"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Quantum Science and Technology",
+   "url": "https://www.uio.no/english/studies/programmes/quantum-technology/index.html",
+   "tags": [
+    "physics",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Religious Roots of Europe",
+   "url": "https://www.uio.no/english/studies/programmes/relroots-master/index.html",
+   "tags": [
+    "humanities",
+    "history"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Renewable Energy Systems",
+   "url": "https://www.uio.no/english/studies/programmes/renewable-energy-master/index.html",
+   "tags": [
+    "energy",
+    "electrical",
+    "environment"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Research in Special Needs Education",
+   "url": "https://www.uio.no/english/studies/programmes/spneed-master/index.html",
+   "tags": [
+    "education"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Screen Cultures",
+   "url": "https://www.uio.no/english/studies/programmes/screen-cultures-master/index.html",
+   "tags": [
+    "media"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Social Anthropology",
+   "url": "https://www.uio.no/english/studies/programmes/social-anthropology/index.html",
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Space Systems",
+   "url": "https://www.uio.no/english/studies/programmes/space-systems/index.html",
+   "tags": [
+    "space",
+    "electrical",
+    "physics",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Stochastic Modelling, Statistics and Risk Analysis",
+   "url": "https://www.uio.no/english/studies/programmes/stochastic-modelling-master/index.html",
+   "tags": [
+    "math",
+    "data"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "The Psychology of Global Mobility, Inclusion and Diversity in Society",
+   "url": "https://www.uio.no/english/studies/programmes/global-minds/index.html",
+   "tags": [
+    "psychology",
+    "social"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "The Theory and Practice of Human Rights",
+   "url": "https://www.uio.no/english/studies/programmes/humanrights-master/index.html",
+   "tags": [
+    "law",
+    "politics"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Viking and Medieval Norse Studies",
+   "url": "https://www.uio.no/english/studies/programmes/viking-and-medieval-norse-master/index.html",
+   "tags": [
+    "history",
+    "humanities"
+   ]
+  },
+  {
+   "uni": "uio",
+   "name": "Viking and Medieval Studies",
+   "url": "https://www.uio.no/english/studies/programmes/medieval-master/index.html",
+   "tags": [
+    "history",
+    "humanities"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Applied and Computational Mathematics",
+   "url": "https://www.uib.no/en/studies/programmes/applied-and-computational-mathematics-masters",
+   "tags": [
+    "math",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Biology",
+   "url": "https://www.uib.no/en/studies/programmes/biology-masters",
+   "tags": [
+    "biology"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Biomedical Sciences",
+   "url": "https://www.uib.no/en/studies/programmes/biomedical-sciences-masters",
+   "tags": [
+    "biology",
+    "health",
+    "medtech"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Chemistry",
+   "url": "https://www.uib.no/en/studies/programmes/chemistry-masters",
+   "tags": [
+    "chemistry"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Design",
+   "url": "https://www.uib.no/en/studies/programmes/design-masters",
+   "tags": [
+    "design",
+    "art"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Digital Culture",
+   "url": "https://www.uib.no/en/studies/programmes/digital-culture-masters",
+   "tags": [
+    "media",
+    "humanities",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Earth Science",
+   "url": "https://www.uib.no/en/studies/programmes/earth-science-masters",
+   "tags": [
+    "earth"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Energy",
+   "url": "https://www.uib.no/en/studies/programmes/energy-masters",
+   "tags": [
+    "energy",
+    "physics"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Energy and Process Technology",
+   "url": "https://www.uib.no/en/studies/programmes/energy-and-process-technology-masters",
+   "tags": [
+    "energy",
+    "mechanical"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Fine Art",
+   "url": "https://www.uib.no/en/studies/programmes/fine-art-masters",
+   "tags": [
+    "art"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Global Health",
+   "url": "https://www.uib.no/en/studies/programmes/global-health-masters",
+   "tags": [
+    "health"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Global Development Theory and Practice",
+   "url": "https://www.uib.no/en/studies/programmes/global-development-theory-and-practice-masters",
+   "tags": [
+    "development",
+    "social"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Human Geography and Sustainable Development",
+   "url": "https://www.uib.no/en/studies/programmes/human-geography-and-sustainable-development-masters",
+   "tags": [
+    "geography",
+    "development",
+    "environment"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Informatics",
+   "url": "https://www.uib.no/en/studies/programmes/informatics-masters",
+   "tags": [
+    "computing",
+    "ai",
+    "data",
+    "security"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Joint Master's in Software Engineering",
+   "url": "https://www.uib.no/en/studies/programmes/joint-masters-in-software-engineering-masters",
+   "tags": [
+    "computing"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Linguistics",
+   "url": "https://www.uib.no/en/studies/programmes/linguistics-masters",
+   "tags": [
+    "languages"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Master in Global Challenges for Sustainability",
+   "url": "https://www.uib.no/en/studies/programmes/master-in-global-challenges-for-sustainability",
+   "tags": [
+    "environment",
+    "development"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Master of Laws (LL.M.) in EU and EEA Law",
+   "url": "https://www.uib.no/en/studies/programmes/master-of-laws-llm-programme-in-eu-and-eea-law-masters",
+   "tags": [
+    "law"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Mathematics",
+   "url": "https://www.uib.no/en/studies/programmes/mathematics-masters",
+   "tags": [
+    "math"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Media and Interaction Design",
+   "url": "https://www.uib.no/en/studies/programmes/media-and-interaction-design-masters",
+   "tags": [
+    "media",
+    "design",
+    "computing"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Meteorology and Oceanography",
+   "url": "https://www.uib.no/en/studies/programmes/meteorology-and-oceanography-masters",
+   "tags": [
+    "earth",
+    "physics",
+    "environment"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Molecular Biology",
+   "url": "https://www.uib.no/en/studies/programmes/molecular-biology-masters",
+   "tags": [
+    "biology"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Music Performance or Composition",
+   "url": "https://www.uib.no/en/studies/programmes/music-performance-or-composition-masters",
+   "tags": [
+    "music"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Philosophy",
+   "url": "https://www.uib.no/en/studies/programmes/philosophy-masters",
+   "tags": [
+    "philosophy"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Physical and Environmental Geography",
+   "url": "https://www.uib.no/en/studies/programmes/physical-and-environmental-geography-masters",
+   "tags": [
+    "geography",
+    "environment",
+    "earth"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Physics",
+   "url": "https://www.uib.no/en/studies/programmes/physics-masters",
+   "tags": [
+    "physics"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Politics and Governance of Global Challenges",
+   "url": "https://www.uib.no/en/studies/programmes/politics-and-governance-of-global-challenges-masters",
+   "tags": [
+    "politics"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Statistics and Data Science",
+   "url": "https://www.uib.no/en/studies/programmes/statistics-and-data-science-masters",
+   "tags": [
+    "data",
+    "math"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Sustainability",
+   "url": "https://www.uib.no/en/studies/programmes/sustainability-masters",
+   "tags": [
+    "environment"
+   ]
+  },
+  {
+   "uni": "uib",
+   "name": "Systems Modelling for Societal Challenges",
+   "url": "https://www.uib.no/en/studies/programmes/systems-modelling-for-societal-challenges-masters",
+   "tags": [
+    "math",
+    "social",
+    "computing"
+   ]
+  },
+  {
+   "uni": "oslomet",
+   "name": "Artificial Intelligence (ACIT)",
+   "url": "https://www.oslomet.no/en/study/tkd/artificial-intelligence/",
+   "tags": [
+    "ai",
+    "computing",
+    "data"
+   ],
+   "note": "A specialisation in the master's in Applied Computer and Information Technology (ACIT)."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Electronics and Biomedical Systems (ACIT)",
+   "url": "https://www.oslomet.no/en/study/tkd/electronics-biomedical-systems",
+   "tags": [
+    "electrical",
+    "medtech",
+    "health"
+   ],
+   "note": "A specialisation in the master's in Applied Computer and Information Technology (ACIT)."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Robotics and Control (ACIT)",
+   "url": "https://www.oslomet.no/en/study/tkd/robotics-control",
+   "tags": [
+    "robotics",
+    "electrical",
+    "mechanical",
+    "ai"
+   ],
+   "note": "A specialisation in the master's in Applied Computer and Information Technology (ACIT)."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Cyber Security (ACIT)",
+   "url": "https://www.oslomet.no/en/study/tkd/cyber-security",
+   "tags": [
+    "security",
+    "computing"
+   ],
+   "note": "A specialisation in the master's in Applied Computer and Information Technology (ACIT)."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Cloud-based Services and Operations (ACIT)",
+   "url": "https://student.oslomet.no/en/studier/-/studieinfo/programplan/ACIT/2026/H%C3%98ST",
+   "tags": [
+    "computing"
+   ],
+   "note": "A specialisation in the master's in Applied Computer and Information Technology (ACIT)."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Data Science (ACIT)",
+   "url": "https://student.oslomet.no/en/studier/-/studieinfo/programplan/ACIT/2026/H%C3%98ST",
+   "tags": [
+    "data",
+    "computing",
+    "ai"
+   ],
+   "note": "A specialisation in the master's in Applied Computer and Information Technology (ACIT)."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Universal Design of ICT (ACIT)",
+   "url": "https://student.oslomet.no/en/studier/-/studieinfo/programplan/ACIT/2026/H%C3%98ST",
+   "tags": [
+    "computing",
+    "design"
+   ],
+   "note": "A specialisation in the master's in Applied Computer and Information Technology (ACIT)."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Mathematical Modelling and Quantum Technologies (ACIT)",
+   "url": "https://student.oslomet.no/en/studier/-/studieinfo/programplan/ACIT/2026/H%C3%98ST",
+   "tags": [
+    "math",
+    "physics",
+    "computing"
+   ],
+   "note": "A specialisation in the master's in Applied Computer and Information Technology (ACIT)."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Civil Engineering",
+   "url": "https://www.oslomet.no/en/study/tkd/civil-engineering",
+   "tags": [
+    "civil"
+   ],
+   "note": "Specialisations: building technology, structural, geotechnical, smart water and transport infrastructure engineering. Some are not open to applicants from outside the EU/EEA."
+  },
+  {
+   "uni": "oslomet",
+   "name": "Mechanical Engineering",
+   "url": "https://www.oslomet.no/en/study/study-programmes?education_type=7",
+   "tags": [
+    "mechanical"
+   ],
+   "note": "Find it in OsloMet's list of master's degrees."
+  },
+  {
+   "uni": "nmbu",
+   "name": "Applied Economics and Sustainability",
+   "url": "https://www.nmbu.no/en/node/54519",
+   "tags": [
+    "economics",
+    "environment"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "Ecology",
+   "url": "https://www.nmbu.no/en/studies/master-2-year/ecology",
+   "tags": [
+    "biology",
+    "environment"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "Economics and Environmental Governance",
+   "url": "https://www.nmbu.no/en/studies/master-2-year/economics-and-environmental-governance",
+   "tags": [
+    "economics",
+    "environment",
+    "politics"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "Global Development Studies",
+   "url": "https://www.nmbu.no/en/studies/master-2-year/global-development-studies",
+   "tags": [
+    "development",
+    "social"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "Global Economy and Politics",
+   "url": "https://www.nmbu.no/en/studies/master-2-year/global-economy-and-politics",
+   "tags": [
+    "economics",
+    "politics"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "International Environmental Studies",
+   "url": "https://www.nmbu.no/en/studies/master-2-year/international-environmental-studies",
+   "tags": [
+    "environment",
+    "politics"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "International Relations",
+   "url": "https://www.nmbu.no/en/studies/master-2-year/international-relations",
+   "tags": [
+    "politics"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "Sustainable Food Systems",
+   "url": "https://www.nmbu.no/en/studies/master-2-year/sustainable-food-systems",
+   "tags": [
+    "food",
+    "agriculture",
+    "environment"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "Plant Sciences",
+   "url": "https://www.nmbu.no/en/studies/master-2-year/plant-sciences",
+   "tags": [
+    "agriculture",
+    "biology"
+   ]
+  },
+  {
+   "uni": "nmbu",
+   "name": "Urban Agriculture",
+   "url": "https://nmbu.no/en/node/54558",
+   "tags": [
+    "agriculture",
+    "environment"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "BI–Luiss Joint Master in Marketing",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/biluiss-joint-master-in-marketing/",
+   "tags": [
+    "marketing",
+    "business"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Business",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/business/",
+   "tags": [
+    "business",
+    "management"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Business Analytics",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/business-analytics/",
+   "tags": [
+    "data",
+    "business"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Business Communication",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/business-communication/",
+   "tags": [
+    "business",
+    "media"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Data Science for Business",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/data-science-for-business/",
+   "tags": [
+    "data",
+    "ai",
+    "business",
+    "computing"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Finance",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/finance/",
+   "tags": [
+    "finance"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Innovation and Entrepreneurship",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/innovation-and-entrepreneurship/",
+   "tags": [
+    "business",
+    "management"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Leadership and Organisational Psychology",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/leadership-and-organisational-psychology/",
+   "tags": [
+    "management",
+    "psychology"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Quantitative Finance",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/quantitative-finance/",
+   "tags": [
+    "finance",
+    "math"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Strategic Marketing Management",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/strategic-marketing-management/",
+   "tags": [
+    "marketing",
+    "business"
+   ]
+  },
+  {
+   "uni": "bi",
+   "name": "Sustainability and Finance",
+   "url": "https://www.bi.no/en/programmes-and-individual-courses/master-programmes/sustainability-and-finance/",
+   "tags": [
+    "finance",
+    "environment"
+   ]
+  }
+ ],
+ "topics": {
+  "computing": [
+   "computer",
+   "computing",
+   "computer science",
+   "cse",
+   "informatics",
+   "software",
+   "programming",
+   "it",
+   "ict",
+   "information technology",
+   "information systems",
+   "cloud",
+   "devops",
+   "network",
+   "networking",
+   "web",
+   "developer"
+  ],
+  "ai": [
+   "artificial intelligence",
+   "ai",
+   "machine learning",
+   "ml",
+   "deep learning",
+   "intelligent systems"
+  ],
+  "data": [
+   "data",
+   "data science",
+   "statistics",
+   "analytics",
+   "big data"
+  ],
+  "security": [
+   "security",
+   "cyber",
+   "cybersecurity",
+   "infosec"
+  ],
+  "electrical": [
+   "electrical",
+   "electronics",
+   "electronic",
+   "eee",
+   "ece",
+   "electric",
+   "power systems",
+   "signal",
+   "telecommunication",
+   "telecom",
+   "embedded",
+   "microelectronics",
+   "circuits",
+   "semiconductor"
+  ],
+  "robotics": [
+   "robot",
+   "robotics",
+   "automation",
+   "control",
+   "mechatronics",
+   "cybernetics"
+  ],
+  "civil": [
+   "civil",
+   "structural",
+   "construction",
+   "building",
+   "geotechnical",
+   "transport",
+   "infrastructure"
+  ],
+  "mechanical": [
+   "mechanical",
+   "mechanics",
+   "manufacturing",
+   "marine engineering",
+   "mechatronics"
+  ],
+  "energy": [
+   "energy",
+   "renewable",
+   "power",
+   "petroleum",
+   "oil and gas",
+   "nuclear",
+   "solar"
+  ],
+  "physics": [
+   "physics"
+  ],
+  "math": [
+   "mathematics",
+   "maths",
+   "math",
+   "applied mathematics"
+  ],
+  "chemistry": [
+   "chemistry",
+   "chemical"
+  ],
+  "biology": [
+   "biology",
+   "biotech",
+   "biotechnology",
+   "life science",
+   "microbiology",
+   "genetics",
+   "molecular",
+   "ecology",
+   "bioscience"
+  ],
+  "health": [
+   "health",
+   "nursing",
+   "public health",
+   "medicine",
+   "medical",
+   "pharmacy",
+   "nutrition"
+  ],
+  "medtech": [
+   "biomedical",
+   "medical technology",
+   "health technology",
+   "healthcare technology",
+   "bioengineering"
+  ],
+  "environment": [
+   "environment",
+   "environmental",
+   "climate",
+   "sustainability",
+   "sustainable",
+   "ecology"
+  ],
+  "agriculture": [
+   "agriculture",
+   "plant",
+   "farming",
+   "horticulture",
+   "agronomy"
+  ],
+  "food": [
+   "food",
+   "nutrition"
+  ],
+  "business": [
+   "business",
+   "bba",
+   "mba",
+   "entrepreneurship",
+   "innovation",
+   "commerce"
+  ],
+  "finance": [
+   "finance",
+   "financial",
+   "accounting",
+   "banking",
+   "investment"
+  ],
+  "marketing": [
+   "marketing",
+   "branding",
+   "advertising"
+  ],
+  "economics": [
+   "economics",
+   "economy",
+   "econ"
+  ],
+  "management": [
+   "management",
+   "leadership",
+   "organisation",
+   "organization",
+   "hr",
+   "human resource"
+  ],
+  "law": [
+   "law",
+   "legal",
+   "llm"
+  ],
+  "education": [
+   "education",
+   "teaching",
+   "pedagogy",
+   "teacher"
+  ],
+  "psychology": [
+   "psychology"
+  ],
+  "social": [
+   "sociology",
+   "social",
+   "anthropology",
+   "gender",
+   "social work"
+  ],
+  "politics": [
+   "political",
+   "politics",
+   "international relations",
+   "governance",
+   "public policy",
+   "peace",
+   "human rights"
+  ],
+  "development": [
+   "development studies",
+   "development",
+   "global development"
+  ],
+  "humanities": [
+   "humanities",
+   "culture",
+   "cultural",
+   "literature",
+   "religion",
+   "theology"
+  ],
+  "languages": [
+   "language",
+   "languages",
+   "linguistics",
+   "english",
+   "translation"
+  ],
+  "history": [
+   "history"
+  ],
+  "philosophy": [
+   "philosophy"
+  ],
+  "media": [
+   "media",
+   "journalism",
+   "communication",
+   "film"
+  ],
+  "design": [
+   "design",
+   "ux",
+   "interaction design",
+   "product design"
+  ],
+  "art": [
+   "art",
+   "fine art"
+  ],
+  "music": [
+   "music"
+  ],
+  "earth": [
+   "geology",
+   "geoscience",
+   "earth",
+   "oceanography",
+   "meteorology"
+  ],
+  "geography": [
+   "geography"
+  ],
+  "space": [
+   "space",
+   "astronomy",
+   "astrophysics",
+   "aerospace",
+   "satellite"
+  ]
+ }
+}

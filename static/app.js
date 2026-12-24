@@ -233,14 +233,33 @@ function uniCard(u, eng, level) {
   </article>`;
 }
 
+const UNI_SHORT = { uio: "UiO", oslomet: "OsloMet", uib: "UiB", nmbu: "NMBU", bi: "BI" };
+
+function programmeList(list, withUni) {
+  return `<ul class="prog-list">${list.map((m) => `<li>${link(m.url, m.name)}${withUni ? ` <span class="muted">· ${esc(UNI_SHORT[m.uni] || m.uni)}</span>` : ""}
+    ${m.match === "exact" ? `<span class="tag exact">Exact match</span>` : `<span class="tag">Related</span>`}
+    ${m.note ? `<div class="muted small">${esc(m.note)}</div>` : ""}</li>`).join("")}</ul>`;
+}
+
 function programmeBlock(u, level) {
   const pr = u.programmes;
   if (!pr || level === "phd") return "";
   const notes = pr.notes.map((n) => `<p class="missed">⚠️ ${esc(n)}</p>`).join("");
   const subj = state.lastSubject;
-  return `${notes}<div class="programmes"><span>Programmes</span>${esc(pr.focus)}<br>
-    ${link(pr.list_url, subj ? "Browse all programmes" : "Find programmes")}
-    ${pr.search_url ? ` · ${link(pr.search_url, `Search “${subj}” at ${u.name.split(" (")[0]}`)}` : ""}</div>`;
+  const matches = pr.matches.length
+    ? `<div class="prog-head">Programmes for “${esc(subj)}”</div>${programmeList(pr.matches, false)}` : "";
+  return `${notes}<div class="programmes"><span>Programmes</span>${matches || esc(pr.focus)}
+    <div class="small">${link(pr.list_url, subj ? "See all programmes here" : "Find programmes")}</div></div>`;
+}
+
+function topProgrammesCard(p) {
+  if (!p.subject || p.level !== "master") return "";
+  if (!p.top_programmes.length) {
+    return `<div class="sum warn" style="margin-top:14px"><h3>Programmes</h3><p>We couldn't match “${esc(p.subject)}” to an English-taught master's at these universities. Try a broader word (for example “computer”, “energy” or “health”), or ${link(p.national_programmes_url, "search all of Norway")}.</p></div>`;
+  }
+  return `<div class="sum ok" style="margin-top:14px"><h3>Best matches for “${esc(p.subject)}”</h3>
+    ${programmeList(p.top_programmes, true)}
+    <p class="small">English-taught master's from each university's official list. Always check the programme's admission requirements. ${link(p.national_programmes_url, "More in all of Norway")}</p></div>`;
 }
 
 function renderPlan(p) {
@@ -261,7 +280,7 @@ function renderPlan(p) {
       </div>
       <button class="ghost-btn no-print" id="printBtn">Save as PDF</button>
     </div>
-    ${warnings}${nd}
+    ${warnings}${nd}${topProgrammesCard(p)}
     <div class="sum info" style="margin-top:14px"><h3>How it works</h3><p>${esc(p.level_info.text)}</p><p class="small">${link(p.level_info.url, "Source")}</p></div>
     <div class="summary">${permitCard(p)}${feeCard(p)}${showEnglish ? englishCard(p.english) : ""}${norwegianCard(p.norwegian)}</div>
     <h3 class="section-title">${p.level === "phd" ? "Where to look for PhD positions" : "Universities, soonest deadline first"}</h3>

@@ -7,9 +7,9 @@ plan, it never invents requirements, fees or deadlines.
 
 import difflib
 import json
+import re
 from datetime import date, datetime
 from functools import lru_cache
-from urllib.parse import quote_plus
 from zoneinfo import ZoneInfo
 
 from . import config
@@ -27,6 +27,11 @@ def universities_data() -> dict:
 @lru_cache
 def rules() -> dict:
     return json.loads((config.DATA_DIR / "rules.json").read_text(encoding="utf-8"))
+
+
+@lru_cache
+def programmes_data() -> dict:
+    return json.loads((config.DATA_DIR / "programmes.json").read_text(encoding="utf-8"))
 
 
 @lru_cache
@@ -241,21 +246,60 @@ def _tuition_for(u: dict, fees: dict, level: str = "master") -> dict:
             "text": "No tuition fee for you at this public university (only a small semester fee)."}
 
 
-_LEVEL_WORD = {"bachelor": "bachelor", "master": "master", "phd": "PhD", "single": "course"}
+_GENERIC_WORDS = {"engineering", "science", "sciences", "studies", "study", "master", "masters", "bachelor",
+                  "msc", "bsc", "degree", "programme", "program", "and", "of", "in", "the", "technology"}
+
+
+def subject_topics(subject: str) -> set[str]:
+    """Which subject areas a free-text subject belongs to, e.g. 'Electrical Engineering' -> {'electrical'}."""
+    text = f" {subject.lower()} "
+    found = set()
+    for topic, words in programmes_data()["topics"].items():
+        if any(re.search(rf"\b{re.escape(w)}\b", text) for w in words):
+            found.add(topic)
+    return found
+
+
+def match_programmes(subject: str, uni_id: str | None = None, limit: int = 5) -> list[dict]:
+    """Programmes that fit the subject. An exact name match comes first, then related programmes."""
+    subject = subject.strip()
+    if not subject:
+        return []
+    s_low = subject.lower()
+    topics = subject_topics(subject)
+    words = {w for w in re.findall(r"[a-z]+", s_low) if len(w) > 2 and w not in _GENERIC_WORDS}
+    out = []
+    for p in programmes_data()["programmes"]:
+        if uni_id and p["uni"] != uni_id:
+            continue
+        name = p["name"].lower()
+        exact = s_low in name or (len(name) > 4 and name.split(" (")[0] in s_low)
+        shared = topics & set(p["tags"])
+        word_hit = any(re.search(rf"\b{w}", name) for w in words)
+        main = 2 if p["tags"][0] in topics else 0  # the programme's main subject is the one asked for
+        score = (10 if exact else 0) + 2 * len(shared) + main + (1 if word_hit else 0)
+        if score:
+            out.append({**p, "match": "exact" if exact else "related", "score": score})
+    out.sort(key=lambda x: (-x["score"], x["name"]))
+    return out[:limit]
 
 
 def _programmes(u: dict, level: str, subject: str, teaching_language: str) -> dict:
-    """Where to find programmes in the person's subject, plus warnings when the subject or language won't fit."""
+    """Programmes in the person's subject, plus warnings when the subject or language won't fit."""
     subject = subject.strip()
     list_url = u.get("programmes_master_url") if level == "master" else None
-    out = {"list_url": list_url or u["programmes_url"], "focus": u["focus"], "search_url": None, "notes": []}
-    if subject:
-        words = f'site:{u["domain"]} "{subject}" {_LEVEL_WORD[level]} programme'
-        if teaching_language == "english":
-            words += " English"
-        out["search_url"] = "https://www.google.com/search?q=" + quote_plus(words)
+    out = {"list_url": list_url or u["programmes_url"], "focus": u["focus"], "matches": [], "notes": [],
+           "mismatch": False}
+    if subject and level == "master":
+        out["matches"] = match_programmes(subject, u["id"])
+        if not out["matches"]:
+            out["mismatch"] = True
+            out["notes"].append(f"We found no English-taught master's here that matches {subject}. "
+                                "Browse the full list to be sure.")
+    elif subject:
         kw = u.get("subject_keywords")
         if kw and not any(k in subject.lower() for k in kw):
+            out["mismatch"] = True
             out["notes"].append(f"{u['name']} is a business school, so it may not offer {subject}.")
     if level == "bachelor" and teaching_language == "english" and u.get("english_bachelor_note"):
         out["notes"].append(u["english_bachelor_note"])
@@ -342,7 +386,7 @@ def build_plan(citizenship: str, education_country: str, city_choice: list[str] 
     subject = (subject or "").strip()[:80]
     cards = [_card(u, level, applicant_type, fees, today, subject, teaching_language) for u in unis]
     for c in cards:
-        c["subject_mismatch"] = any("may not offer" in n for n in c["programmes"]["notes"])
+        c["subject_mismatch"] = c["programmes"]["mismatch"]
     # Schools that probably don't teach the subject go last, then soonest deadline first.
     cards.sort(key=lambda x: (x["subject_mismatch"], x["days_left"] is None, x["days_left"] or 0))
 
@@ -361,6 +405,10 @@ def build_plan(citizenship: str, education_country: str, city_choice: list[str] 
         "applicant_type": applicant_type, "applicant_label": r["applicant_types"][applicant_type],
         "permit_type": permit_type or None,
         "subject": subject or None,
+        "subject_topics": sorted(subject_topics(subject)) if subject else [],
+        "top_programmes": ([{k: m[k] for k in ("uni", "name", "url", "match", "note") if k in m}
+                            for m in match_programmes(subject, limit=40)
+                            if m["uni"] in {u["id"] for u in unis}][:8] if subject and level == "master" else []),
         "national_programmes_url": universities_data()["national_programmes_url"],
         "citizenship": norm_country(citizenship), "education_country": norm_country(education_country),
         "fees": fees, "tuition_rule": r["tuition_rule"], "tuition_exemptions": r["tuition_exemptions"],

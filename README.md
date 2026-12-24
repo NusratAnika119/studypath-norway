@@ -11,6 +11,10 @@ Everything a student needs is online, but it is spread across many websites. You
 I went through this myself as an international student in Norway, so I built the guide I wish I'd had.
 
 
+## Programme data
+
+`app/data/programmes.json` holds about 120 English-taught master's programmes from the five universities' official programme lists, each tagged with subject areas. A free-text subject is matched to these areas, so related programmes show up even when the name is different.
+
 ## How it was tested
 
 Besides the unit tests, the app was tested by acting as real users (`tests/test_usability.py`):
@@ -25,7 +29,8 @@ Besides the unit tests, the app was tested by acting as real users (`tests/test_
 | Living in Norway on a family permit | Likely exempt from tuition, no study permit |
 | Changing the form after a plan | "Update my plan" banner |
 | Phone screen (390 px) | No sideways scrolling |
-| Wants Nursing, but BI is a business school | BI moves to the bottom with a warning; each card links to programmes in that subject |
+| Wants "Electrical Engineering" (OsloMet has no master with that name) | Shows related programmes like Electronics and Biomedical Systems and Robotics and Control (ACIT), with direct links |
+| Wants Nursing, but BI is a business school | Schools with no matching programme move to the bottom with a warning |
 | Wants a bachelor's in English at UiO | Warned that all UiO bachelor's are taught in Norwegian |
 
 ## What it does

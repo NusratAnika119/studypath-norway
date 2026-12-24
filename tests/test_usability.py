@@ -72,10 +72,30 @@ def test_more_country_names_work():
 
 def test_subject_gives_programme_links():
     p = plan(applicant_type="abroad", subject="Computer Science")
-    assert p["subject"] == "Computer Science"
+    assert p["subject"] == "Computer Science" and p["top_programmes"]
     uib = next(u for u in p["universities"] if u["id"] == "uib")
     assert "study_level=master" in uib["programmes"]["list_url"]
-    assert "site%3Auib.no" in uib["programmes"]["search_url"] and "Computer+Science" in uib["programmes"]["search_url"]
+    assert any(m["name"] == "Informatics" for m in uib["programmes"]["matches"])
+
+
+def test_related_programmes_when_no_exact_name():
+    # OsloMet has no master called "Electrical Engineering", but ACIT has related specialisations.
+    names = [m["name"] for m in planner.match_programmes("Electrical Engineering", "oslomet")]
+    assert "Electronics and Biomedical Systems (ACIT)" in names and "Robotics and Control (ACIT)" in names
+
+
+def test_exact_match_comes_first():
+    m = planner.match_programmes("Cyber Security")
+    assert m[0]["name"] == "Cyber Security (ACIT)" and m[0]["match"] == "exact"
+
+
+def test_unknown_subject_gives_no_fake_matches():
+    assert planner.match_programmes("Basket weaving") == []
+
+
+def test_every_programme_has_an_official_link():
+    for pr in planner.programmes_data()["programmes"]:
+        assert pr["url"].startswith("https://") and pr["uni"] in {"uio", "oslomet", "uib", "nmbu", "bi"}
 
 
 def test_business_school_warns_for_non_business_subject():
@@ -91,10 +111,11 @@ def test_english_bachelor_warning_for_uio():
 
 def test_no_subject_still_works():
     p = plan(applicant_type="abroad")
-    assert p["subject"] is None and all(u["programmes"]["search_url"] is None for u in p["universities"])
+    assert p["subject"] is None and all(u["programmes"]["matches"] == [] for u in p["universities"])
 
 
 def test_school_without_the_subject_goes_last():
     p = plan(applicant_type="abroad", subject="Nursing")
-    assert p["universities"][-1]["id"] == "bi"
+    ids = [u["id"] for u in p["universities"]]
+    assert p["universities"][-1]["subject_mismatch"] and ids.index("bi") > ids.index("uio")
     assert p["next_deadline"]["university"] != "BI Norwegian Business School"
