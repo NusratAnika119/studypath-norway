@@ -1,0 +1,376 @@
+"""Builds a personal study plan from verified data.
+
+Everything here is rule-based and comes from app/data/*.json, where every fact
+has an official source link and a "checked" date. The AI agent explains the
+plan, it never invents requirements, fees or deadlines.
+"""
+
+import difflib
+import json
+from datetime import date, datetime
+from functools import lru_cache
+from urllib.parse import quote_plus
+from zoneinfo import ZoneInfo
+
+from . import config
+
+LEVELS = ("bachelor", "master", "phd", "single")
+APPLICANT_TYPES = ("nordic", "eu", "resident", "abroad")
+PERMIT_TYPES = ("", "permanent", "family", "protection", "work", "study")
+
+
+@lru_cache
+def universities_data() -> dict:
+    return json.loads((config.DATA_DIR / "universities.json").read_text(encoding="utf-8"))
+
+
+@lru_cache
+def rules() -> dict:
+    return json.loads((config.DATA_DIR / "rules.json").read_text(encoding="utf-8"))
+
+
+@lru_cache
+def countries() -> dict:
+    return json.loads((config.DATA_DIR / "countries.json").read_text(encoding="utf-8"))
+
+
+_ALIASES = {"usa": "United States", "us": "United States", "america": "United States", "uk": "United Kingdom",
+            "england": "United Kingdom", "great britain": "United Kingdom", "scotland": "United Kingdom",
+            "wales": "United Kingdom", "czech republic": "Czechia", "türkiye": "Turkey", "turkiye": "Turkey",
+            "côte d'ivoire": "Ivory Coast", "cote d'ivoire": "Ivory Coast", "holland": "Netherlands",
+            "the netherlands": "Netherlands", "uae": "United Arab Emirates", "korea": "South Korea",
+            "dr congo": "Democratic Republic of the Congo", "drc": "Democratic Republic of the Congo",
+            "congo": "Republic of the Congo", "macedonia": "North Macedonia", "bosnia": "Bosnia and Herzegovina",
+            "burma": "Myanmar", "persia": "Iran"}
+
+# Allowed overall score range for each English test, so a TOEFL score typed as "6.5" is caught.
+SCORE_RANGES = {"ielts": (0, 9), "toefl": (0, 120), "pte": (10, 90)}
+
+
+def norm_country(country: str) -> str:
+    c = (country or "").strip()
+    if c.lower() in _ALIASES:
+        return _ALIASES[c.lower()]
+    for name in countries():
+        if name.lower() == c.lower():
+            return name
+    return c
+
+
+def check_country(country: str) -> tuple[bool, str | None]:
+    """Is this a country we know? If not, suggest the closest name (for typos like 'Bangaldesh')."""
+    c = norm_country(country)
+    if c in countries():
+        return True, None
+    names = list(countries())
+    lower = {n.lower(): n for n in names}
+    # "Starts with" first ('Bangla' -> 'Bangladesh'), then spelling mistakes ('Bangaldesh' -> 'Bangladesh').
+    close = [n for n in lower if len(c) >= 3 and n.startswith(c.lower())][:1]
+    close = close or difflib.get_close_matches(c.lower(), lower, n=1, cutoff=0.6)
+    return False, (lower[close[0]] if close else None)
+
+
+def score_problem(test: str, score: float | None) -> str | None:
+    t = (test or "").lower()
+    if t not in SCORE_RANGES or score is None:
+        return None
+    lo, hi = SCORE_RANGES[t]
+    if t == "toefl" and score <= 9:
+        return (f"{score:g} looks like an IELTS score, but you chose TOEFL (0 to 120). "
+                "Pick IELTS, or type your TOEFL total.")
+    if not lo <= score <= hi:
+        return f"{t.upper()} overall scores go from {lo} to {hi}. Check the score you typed ({score:g})."
+    return None
+
+
+def cities() -> list[str]:
+    return sorted({u["city"] for u in universities_data()["universities"]})
+
+
+def all_universities() -> list[dict]:
+    return universities_data()["universities"]
+
+
+def get_university(uni_id: str) -> dict | None:
+    return next((u for u in all_universities() if u["id"] == uni_id), None)
+
+
+def guess_applicant_type(citizenship: str, lives_in_norway: bool) -> str:
+    c = norm_country(citizenship)
+    if c in rules()["nordic"]:
+        return "nordic"
+    if lives_in_norway:
+        return "resident" if c not in rules()["eu_eea_swiss"] else "eu"
+    return "eu" if c in rules()["eu_eea_swiss"] else "abroad"
+
+
+# ---------- Tuition ----------
+def fee_status(citizenship: str, applicant_type: str = "", permit_type: str = "", level: str = "master") -> dict:
+    c = norm_country(citizenship)
+    r = rules()
+    if level == "phd":
+        return {"pays_tuition": False, "group": "PhD",
+                "text": "PhD candidates are employed and paid a salary. There is no tuition fee."}
+    if c in r["eu_eea_swiss"] or applicant_type == "nordic":
+        return {"pays_tuition": False, "group": "EU/EEA/Swiss or Nordic",
+                "text": f"As a citizen of {c} you do not pay tuition at public universities, only a small semester "
+                        "fee. Private schools like BI still charge their normal fee."}
+    if applicant_type == "resident" and permit_type in r["tuition_exemptions"]["exempt_permits"]:
+        label = r["permit_types"][permit_type].lower()
+        return {"pays_tuition": False, "group": "Likely exempt",
+                "text": f"With a {label} permit you are likely exempt from tuition at public universities. "
+                        "You must apply for the exemption, with documents, after you accept an offer."}
+    extra = (" You may still qualify for an exemption, so check the list." if applicant_type == "resident" else
+             " Some people living in Norway, or with close connections to Norway, can be exempt.")
+    return {"pays_tuition": True, "group": "Outside EU/EEA/Switzerland",
+            "text": f"As a citizen of {c}, you will normally pay tuition.{extra}"}
+
+
+# ---------- English ----------
+def english_status(education_country: str, test: str = "", score: float | None = None,
+                   uni_ids: list[str] | None = None) -> dict:
+    """English test check. Exemption depends on WHERE you studied, not on citizenship."""
+    c = norm_country(education_country)
+    ex = rules()["english_exempt"]
+    selected = [get_university(u) for u in (uni_ids or [])] or all_universities()
+    selected = [u for u in selected if u]
+
+    if c in ex["upper_secondary_countries"]:
+        status, text = "likely_exempt", (f"Upper secondary school in {c} usually means you do not need an English "
+                                         "test. You must still upload proof, like your school certificate.")
+    elif c in ex["conditional"]:
+        status, text = "maybe_exempt", ex["conditional"][c]
+    elif c in rules()["nordic"] or c == "Netherlands":
+        status, text = "maybe_exempt", ex["nordic_or_netherlands_degree"]
+    else:
+        status, text = "test_needed", f"Education from {c} usually needs an English test (IELTS, TOEFL or PTE)."
+
+    t = (test or "").lower()
+    if score_problem(t, score):
+        score = None
+    per_uni = []
+    for u in selected:
+        req = u["english"].get(t) if t in {"ielts", "toefl", "pte"} else None
+        per_uni.append({"university": u["name"], "id": u["id"], "requirement": u["english"]["text"],
+                        "url": u["english"]["url"], "minimum": req,
+                        "meets": (score >= req) if (req is not None and score is not None) else None})
+    known = [m["minimum"] for m in per_uni if m["minimum"] is not None]
+    ielts_known = [u["english"]["ielts"] for u in selected if u["english"]["ielts"]]
+    return {"status": status, "text": text, "your_test": test or None, "your_score": score,
+            "highest_minimum": max(known) if known else None,
+            "highest_ielts": max(ielts_known) if ielts_known else None,
+            "per_university": per_uni, "source": ex["source"], "source_url": ex["url"],
+            "national_url": ex["national_url"],
+            "note": "English test minimums shown are for master's programmes. Bachelor's level uses the national "
+                    "GSU list."}
+
+
+# ---------- Permit ----------
+def permit_status(applicant_type: str, permit_type: str = "", level: str = "master") -> dict:
+    pr = rules()["permit_rules"]
+    if applicant_type == "nordic":
+        out = dict(pr["nordic"])
+    elif applicant_type == "eu":
+        out = dict(pr["eu"])
+    elif applicant_type == "resident":
+        key = {"permanent": "resident_other_grounds", "family": "resident_other_grounds",
+               "protection": "resident_other_grounds", "work": "resident_work",
+               "study": "resident_study"}.get(permit_type, "resident_work")
+        out = dict(pr[key])
+    else:
+        out = dict(pr["abroad"])
+        sp = rules()["study_permit"]
+        out.update({"funds_per_year_nok": sp["funds_per_year_nok"], "funds_per_month_nok": sp["funds_per_month_nok"],
+                    "application_fee_nok": sp["application_fee_nok"], "funds_text": sp["text"], "funds_url": sp["url"]})
+        if level == "phd":
+            out = {"needs_study_permit": False, "url": out["url"],
+                   "headline": "Work permit, not a study permit",
+                   "text": ("A PhD position is a paid job, so after you get an offer you apply to UDI for a "
+                            "work-related residence permit, not a study permit. The study permit money rule does "
+                            "not apply to you.")}
+        elif level == "single":
+            out = {"needs_study_permit": None, "url": out["url"],
+                   "headline": "Single courses usually aren't possible for you",
+                   "text": ("Single courses don't give a study permit, and many universities don't accept "
+                            "applicants who need one. To study in Norway from abroad, look at a full bachelor's "
+                            "or master's programme instead.")}
+    return out
+
+
+def udi_country_url(citizenship: str) -> str | None:
+    code = countries().get(norm_country(citizenship))
+    return rules()["udi_country_url"].format(code=code) if code else None
+
+
+# ---------- Deadlines ----------
+def _next_deadline(month_day: list[int] | None, today: date) -> date | None:
+    if not month_day:
+        return None
+    m, d = month_day
+    dl = date(today.year, m, d)
+    return dl if dl >= today else date(today.year + 1, m, d)
+
+
+def _intake_year(dl: date) -> int:
+    """Studies start in August. A deadline in autumn is for the next year's August start."""
+    return dl.year + 1 if dl.month >= 9 else dl.year
+
+
+def _missed(month_day: list[int] | None, today: date) -> dict | None:
+    """A deadline that passed this year, while its August start is still ahead (so it hurts to miss it)."""
+    if not month_day:
+        return None
+    dl = date(today.year, *month_day)
+    if dl < today and date(_intake_year(dl), 8, 1) > today:
+        return {"date": dl.isoformat(), "intake": f"August {_intake_year(dl)}"}
+    return None
+
+
+def _tuition_for(u: dict, fees: dict, level: str = "master") -> dict:
+    if fees["group"] == "PhD":
+        return {"amount_nok": 0, "text": "No tuition: PhD candidates are paid employees.", "url": u["tuition"]["url"]}
+    if fees["pays_tuition"]:
+        if level == "single":
+            return {"amount_nok": None, "url": u["tuition"]["url"],
+                    "text": "Single courses have their own fees, different from full programmes. See the fee page."}
+        return u["tuition"]
+    if u["type"] == "Private":
+        return {"amount_nok": None, "url": u["tuition"]["url"],
+                "text": "Private school: everyone pays tuition. Non-EU students pay about 30% more. See the fee page."}
+    return {"amount_nok": 0, "url": u["tuition"]["url"],
+            "text": "No tuition fee for you at this public university (only a small semester fee)."}
+
+
+_LEVEL_WORD = {"bachelor": "bachelor", "master": "master", "phd": "PhD", "single": "course"}
+
+
+def _programmes(u: dict, level: str, subject: str, teaching_language: str) -> dict:
+    """Where to find programmes in the person's subject, plus warnings when the subject or language won't fit."""
+    subject = subject.strip()
+    list_url = u.get("programmes_master_url") if level == "master" else None
+    out = {"list_url": list_url or u["programmes_url"], "focus": u["focus"], "search_url": None, "notes": []}
+    if subject:
+        words = f'site:{u["domain"]} "{subject}" {_LEVEL_WORD[level]} programme'
+        if teaching_language == "english":
+            words += " English"
+        out["search_url"] = "https://www.google.com/search?q=" + quote_plus(words)
+        kw = u.get("subject_keywords")
+        if kw and not any(k in subject.lower() for k in kw):
+            out["notes"].append(f"{u['name']} is a business school, so it may not offer {subject}.")
+    if level == "bachelor" and teaching_language == "english" and u.get("english_bachelor_note"):
+        out["notes"].append(u["english_bachelor_note"])
+    return out
+
+
+def _card(u: dict, level: str, applicant_type: str, fees: dict, today: date,
+          subject: str = "", teaching_language: str = "english") -> dict:
+    base = {k: u[k] for k in ("id", "name", "city", "type", "info_url", "notes")}
+    base["tuition"] = _tuition_for(u, fees, level)
+    base["programmes"] = _programmes(u, level, subject, teaching_language)
+    md_for_missed = None
+    base["english"] = u["english"]
+    if level == "master":
+        md = u["master_deadlines"][applicant_type]
+        dl = _next_deadline(md["deadline_month_day"], today)
+        md_for_missed = md["deadline_month_day"]
+        base.update({"apply_via": u["apply_via"], "apply_url": u["apply_url"], "max_choices": u["max_choices"],
+                     "portal_opens": md["portal_opens"], "deadline": md["deadline"], "results": md["results"],
+                     "deadline_url": md["url"], "documents": u["documents"]})
+    elif level == "bachelor":
+        b = u["bachelor"]
+        dl = _next_deadline(b["deadline_month_day"][applicant_type], today)
+        md_for_missed = b["deadline_month_day"][applicant_type]
+        base.update({"apply_via": b["apply_via"], "apply_url": b["url"], "max_choices": "See Samordna opptak",
+                     "portal_opens": "1 February", "deadline": b["deadline_text"], "results": "July",
+                     "deadline_url": b["url"], "documents": ["Upper secondary diploma and transcripts",
+                                                             "Language documentation (Norwegian and/or English)",
+                                                             "Passport or ID"],
+                     "notes": [b["note"]]})
+    elif level == "phd":
+        dl = None
+        base.update({"apply_via": "Job vacancy (often on Jobbnorge)", "apply_url": u["phd_url"],
+                     "max_choices": "Apply to as many positions as you like", "portal_opens": "All year",
+                     "deadline": "Each position has its own deadline", "results": "After interviews",
+                     "deadline_url": u["phd_url"], "documents": ["CV", "Master's diploma and transcript",
+                                                                 "Motivation letter or project description",
+                                                                 "References"], "notes": []})
+    else:
+        dl = None
+        base.update({"apply_via": "Søknadsweb (single courses)", "apply_url": u["single_url"],
+                     "max_choices": "Courses with free places", "portal_opens": "Varies by semester",
+                     "deadline": "See the university's single-course page", "results": "Varies",
+                     "deadline_url": u["single_url"], "documents": ["Diploma and transcripts",
+                                                                     "Language documentation"], "notes": []})
+    base["next_deadline"] = dl.isoformat() if dl else None
+    base["days_left"] = (dl - today).days if dl else None
+    base["starts"] = f"August {_intake_year(dl)}" if dl else None
+    base["missed"] = _missed(md_for_missed, today)
+    return base
+
+
+# ---------- Plan ----------
+def build_plan(citizenship: str, education_country: str, city_choice: list[str] | None = None,
+               english_test: str = "", english_score: float | None = None, today: date | None = None,
+               level: str = "master", applicant_type: str = "", permit_type: str = "",
+               teaching_language: str = "english", subject: str = "") -> dict:
+    today = today or datetime.now(ZoneInfo("Europe/Oslo")).date()
+    level = level if level in LEVELS else "master"
+    applicant_type = applicant_type if applicant_type in APPLICANT_TYPES else guess_applicant_type(citizenship, False)
+    r = rules()
+    warnings = []
+    for label, value in (("citizenship", citizenship), ("where you studied", education_country)):
+        known, suggestion = check_country(value)
+        if not known:
+            hint = f' Did you mean "{suggestion}"?' if suggestion else ""
+            warnings.append({"field": "citizenship" if label == "citizenship" else "educationCountry",
+                             "suggestion": suggestion,
+                             "text": f'We don\'t recognise "{value.strip()}" ({label}), so parts of this plan '
+                                     f"may be too general.{hint}"})
+    sp = score_problem(english_test, english_score)
+    if sp:
+        warnings.append({"field": "englishScore", "suggestion": None, "text": sp})
+
+    wanted = [c.lower() for c in (city_choice or []) if c and c.lower() not in {"all", "anywhere", "norway"}]
+    unis = [u for u in all_universities() if not wanted or any(w in u["city"].lower() for w in wanted)]
+
+    fees = fee_status(citizenship, applicant_type, permit_type, level)
+    eng = english_status(education_country, english_test, english_score, [u["id"] for u in unis])
+    permit = permit_status(applicant_type, permit_type, level)
+    permit["udi_country_url"] = (udi_country_url(citizenship)
+                                 if applicant_type == "abroad" and level in ("bachelor", "master") else None)
+
+    subject = (subject or "").strip()[:80]
+    cards = [_card(u, level, applicant_type, fees, today, subject, teaching_language) for u in unis]
+    for c in cards:
+        c["subject_mismatch"] = any("may not offer" in n for n in c["programmes"]["notes"])
+    # Schools that probably don't teach the subject go last, then soonest deadline first.
+    cards.sort(key=lambda x: (x["subject_mismatch"], x["days_left"] is None, x["days_left"] or 0))
+
+    upcoming = [c for c in cards if c["days_left"] is not None and not c["subject_mismatch"]]
+    next_deadline = ({"university": upcoming[0]["name"], "date": upcoming[0]["next_deadline"],
+                      "days_left": upcoming[0]["days_left"], "starts": upcoming[0]["starts"]} if upcoming else None)
+
+    norwegian_needed = level in ("bachelor", "single") or teaching_language in ("norwegian", "both")
+    steps = r["steps_by_level"].get(level, r["steps"])
+    if level in ("bachelor", "master") and not permit.get("needs_study_permit"):
+        steps = [s for s in steps if "UDI" not in s]
+
+    return {
+        "checked": universities_data()["checked"],
+        "level": level, "level_info": r["levels"][level],
+        "applicant_type": applicant_type, "applicant_label": r["applicant_types"][applicant_type],
+        "permit_type": permit_type or None,
+        "subject": subject or None,
+        "national_programmes_url": universities_data()["national_programmes_url"],
+        "citizenship": norm_country(citizenship), "education_country": norm_country(education_country),
+        "fees": fees, "tuition_rule": r["tuition_rule"], "tuition_exemptions": r["tuition_exemptions"],
+        "english": eng,
+        "norwegian": r["norwegian_requirement"] if norwegian_needed else None,
+        "permit": permit,
+        "universities": cards,
+        "next_deadline": next_deadline,
+        "warnings": warnings,
+        "steps": steps,
+        "disclaimer": "Requirements, fees and deadlines change every year. Always confirm on the official page "
+                      "before you apply.",
+    }

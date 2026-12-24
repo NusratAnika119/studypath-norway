@@ -1,0 +1,544 @@
+{
+  "checked": "2026-12-22",
+  "intake": "Programmes starting in August",
+  "universities": [
+    {
+      "id": "uio",
+      "name": "University of Oslo (UiO)",
+      "city": "Oslo",
+      "type": "Public",
+      "apply_via": "Søknadsweb",
+      "apply_url": "https://fsweb.no/soknadsweb/",
+      "max_choices": "Up to 2 programmes",
+      "tuition": {
+        "amount_nok": null,
+        "text": "Set per programme. See the programme's cost table.",
+        "url": "https://www.uio.no/english/studies/admission/tuition/"
+      },
+      "english": {
+        "ielts": 6.5,
+        "toefl": 90,
+        "pte": null,
+        "text": "IELTS Academic 6.5 or TOEFL iBT 90 at master's level. Check the programme page.",
+        "url": "https://uio.no/english/studies/admission/exchange/english-requirements.html"
+      },
+      "documents": [
+        "Bachelor's diploma and transcript",
+        "English test result or proof of exemption",
+        "Proof of financing (bank statement, loan, scholarship or sponsor letter, max 3 months old)",
+        "Passport (photo page)",
+        "Translations of documents not in English or a Scandinavian language"
+      ],
+      "notes": [
+        "Upload documents as PDF, not ZIP or RAR.",
+        "All documents must be uploaded before the deadline."
+      ],
+      "info_url": "https://www.uio.no/english/studies/admission/master/",
+      "master_deadlines": {
+        "abroad": {
+          "portal_opens": "15 October",
+          "deadline": "1 December",
+          "deadline_month_day": [
+            12,
+            1
+          ],
+          "results": "By 5 March",
+          "url": "https://www.uio.no/english/studies/admission/master/"
+        },
+        "eu": {
+          "portal_opens": "1 February",
+          "deadline": "1 March",
+          "deadline_month_day": [
+            3,
+            1
+          ],
+          "results": "30 April",
+          "url": "https://www.uio.no/english/studies/admission/master/"
+        },
+        "resident": {
+          "portal_opens": "1 February",
+          "deadline": "15 April (1 March for early result)",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "8 July",
+          "url": "https://uio.no/english/studies/admission/master"
+        },
+        "nordic": {
+          "portal_opens": "1 February",
+          "deadline": "15 April (1 March for early result)",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "8 July",
+          "url": "https://uio.no/english/studies/admission/master"
+        }
+      },
+      "bachelor": {
+        "apply_via": "Samordna opptak (NUCAS)",
+        "deadline_text": "15 April (1 March for early admission)",
+        "deadline_month_day": {
+          "abroad": [
+            3,
+            1
+          ],
+          "eu": [
+            4,
+            15
+          ],
+          "resident": [
+            4,
+            15
+          ],
+          "nordic": [
+            4,
+            15
+          ]
+        },
+        "url": "https://www.uio.no/english/studies/admission/residing-applicants/",
+        "note": "All bachelor's degree programmes at UiO are taught in Norwegian."
+      },
+      "phd_url": "https://www.jobbnorge.no/en",
+      "single_url": "https://uio.no/english/studies/admission/single-courses",
+      "domain": "uio.no",
+      "programmes_url": "https://www.uio.no/english/studies/programmes/",
+      "focus": "Broad university: humanities, law, medicine, natural sciences, informatics, social sciences.",
+      "english_bachelor_note": "All bachelor's programmes at UiO are taught in Norwegian. English-taught programmes are at master's and PhD level."
+    },
+    {
+      "id": "oslomet",
+      "name": "Oslo Metropolitan University (OsloMet)",
+      "city": "Oslo",
+      "type": "Public",
+      "apply_via": "Søknadsweb",
+      "apply_url": "https://fsweb.no/soknadsweb/",
+      "max_choices": "See programme page",
+      "tuition": {
+        "amount_nok": 95000,
+        "text": "NOK 67 000 to 95 000 per year for master's programmes (2026/2027), adjusted for inflation each year.",
+        "url": "https://student.oslomet.no/en/tuition-fees-for-international-students-from-outside-eu-eea"
+      },
+      "english": {
+        "ielts": 6.0,
+        "toefl": 80,
+        "pte": 62,
+        "text": "IELTS Academic 6.0 (min 6 in each part), TOEFL iBT 80 (min 20 in each part) or PTE Academic 62.",
+        "url": "https://www.oslomet.no/en/study/admission/english-proficiency-requirements-masters"
+      },
+      "documents": [
+        "Bachelor's diploma and transcript (you must have graduated by the time of admission)",
+        "English test result or proof of exemption",
+        "Proof of financing",
+        "Passport (photo page)",
+        "Motivation letter and portfolio only for Product Design"
+      ],
+      "notes": [
+        "Earlier deadline than most universities: 1 November.",
+        "Scans of the originals, preferably PDF."
+      ],
+      "info_url": "https://oslomet.no/en/study/admission/admission-master",
+      "master_deadlines": {
+        "abroad": {
+          "portal_opens": "15 October",
+          "deadline": "1 November",
+          "deadline_month_day": [
+            11,
+            1
+          ],
+          "results": "End of February / early March",
+          "url": "https://oslomet.no/en/study/admission/admission-master"
+        },
+        "eu": {
+          "portal_opens": "See page",
+          "deadline": "15 April (1 March for early admission)",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "See page",
+          "url": "https://www.oslomet.no/en/study/lui/international-education-development"
+        },
+        "resident": {
+          "portal_opens": "See page",
+          "deadline": "15 April (1 March for early admission)",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "See page",
+          "url": "https://www.oslomet.no/en/study/lui/international-education-development"
+        },
+        "nordic": {
+          "portal_opens": "See page",
+          "deadline": "15 April",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "See page",
+          "url": "https://studyinnorway.no/study-opportunities/international-development-education-and-sustainabilities"
+        }
+      },
+      "bachelor": {
+        "apply_via": "Samordna opptak (NUCAS)",
+        "deadline_text": "15 April (1 March for early admission)",
+        "deadline_month_day": {
+          "abroad": [
+            3,
+            1
+          ],
+          "eu": [
+            4,
+            15
+          ],
+          "resident": [
+            4,
+            15
+          ],
+          "nordic": [
+            4,
+            15
+          ]
+        },
+        "url": "https://www.samordnaopptak.no/",
+        "note": "Most bachelor's programmes at public universities are taught in Norwegian."
+      },
+      "phd_url": "https://oslomet.no/en/research/phd",
+      "single_url": "https://oslomet.no/en/study/admission/admission-master",
+      "domain": "oslomet.no",
+      "programmes_url": "https://www.oslomet.no/en/study/study-programmes",
+      "programmes_master_url": "https://www.oslomet.no/en/study/study-programmes?education_type=7",
+      "focus": "Professions: health, social work, teaching, engineering and IT, art and design, business, journalism."
+    },
+    {
+      "id": "nmbu",
+      "name": "Norwegian University of Life Sciences (NMBU)",
+      "city": "Ås (near Oslo)",
+      "type": "Public",
+      "apply_via": "Søknadsweb",
+      "apply_url": "https://fsweb.no/soknadsweb/login.jsf?inst=nmbu",
+      "max_choices": "See programme page",
+      "tuition": {
+        "amount_nok": null,
+        "text": "See NMBU's tuition fee page. The first year is paid in one instalment shortly after the offer.",
+        "url": "https://nmbu.no/en/node/51497"
+      },
+      "english": {
+        "ielts": null,
+        "toefl": null,
+        "pte": null,
+        "text": "NMBU has a higher English requirement than the national minimum. See NMBU's language requirements page.",
+        "url": "https://nmbu.no/en/node/51497"
+      },
+      "documents": [
+        "Bachelor's diploma and transcript",
+        "English test result or proof of exemption",
+        "Proof of funds for one academic year in Norway (separate from tuition)",
+        "Passport (photo page)"
+      ],
+      "notes": [
+        "All documents in PDF, uploaded by 1 December.",
+        "Applicants who already have a Norwegian master's degree are unlikely to get a study permit for another one."
+      ],
+      "info_url": "https://nmbu.no/en/node/51497",
+      "master_deadlines": {
+        "abroad": {
+          "portal_opens": "15 October",
+          "deadline": "1 December",
+          "deadline_month_day": [
+            12,
+            1
+          ],
+          "results": "By the end of April",
+          "url": "https://nmbu.no/en/node/51497"
+        },
+        "eu": {
+          "portal_opens": "See page",
+          "deadline": "See NMBU's page (spring application period)",
+          "deadline_month_day": null,
+          "results": "See page",
+          "url": "https://nmbu.no/en/node/51497"
+        },
+        "resident": {
+          "portal_opens": "See page",
+          "deadline": "See NMBU's page (spring application period)",
+          "deadline_month_day": null,
+          "results": "See page",
+          "url": "https://nmbu.no/en/node/51497"
+        },
+        "nordic": {
+          "portal_opens": "See page",
+          "deadline": "See NMBU's page (spring application period)",
+          "deadline_month_day": null,
+          "results": "See page",
+          "url": "https://nmbu.no/en/node/51497"
+        }
+      },
+      "bachelor": {
+        "apply_via": "Samordna opptak (NUCAS)",
+        "deadline_text": "15 April (1 March for early admission)",
+        "deadline_month_day": {
+          "abroad": [
+            3,
+            1
+          ],
+          "eu": [
+            4,
+            15
+          ],
+          "resident": [
+            4,
+            15
+          ],
+          "nordic": [
+            4,
+            15
+          ]
+        },
+        "url": "https://www.samordnaopptak.no/",
+        "note": "Most bachelor's programmes at public universities are taught in Norwegian."
+      },
+      "phd_url": "https://www.jobbnorge.no/en",
+      "single_url": "https://nmbu.no/en/node/51497",
+      "domain": "nmbu.no",
+      "programmes_url": "https://nmbu.no/en/students/study-programmes-and-admission",
+      "focus": "Life sciences: food, environment, climate, plants and animals, veterinary science, economics, data science.",
+      "english_bachelor_note": "NMBU has only one bachelor's taught in English: International Environment and Development Studies."
+    },
+    {
+      "id": "bi",
+      "name": "BI Norwegian Business School",
+      "city": "Oslo",
+      "type": "Private",
+      "apply_via": "BI's own application portal",
+      "apply_url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/",
+      "max_choices": "See programme page",
+      "tuition": {
+        "amount_nok": 173500,
+        "text": "NOK 173 500 per year for standard Master of Science programmes (2027/2028, outside EU/EEA/Switzerland). Some programmes cost more.",
+        "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/tuition-fees/tuition-fee-master-of-science/"
+      },
+      "english": {
+        "ielts": null,
+        "toefl": null,
+        "pte": null,
+        "text": "See the programme page for BI's English requirement.",
+        "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/"
+      },
+      "documents": [
+        "Bachelor's diploma and transcript",
+        "English test result or proof of exemption",
+        "Proof of financing",
+        "Passport (photo page)"
+      ],
+      "notes": [
+        "Private school: always charged tuition. Non-EU students pay a 30% higher fee.",
+        "Scholarship applications also close 1 March."
+      ],
+      "info_url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/",
+      "master_deadlines": {
+        "abroad": {
+          "portal_opens": "See BI's page",
+          "deadline": "1 March",
+          "deadline_month_day": [
+            3,
+            1
+          ],
+          "results": "See BI's page",
+          "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/"
+        },
+        "eu": {
+          "portal_opens": "See BI's page",
+          "deadline": "1 March",
+          "deadline_month_day": [
+            3,
+            1
+          ],
+          "results": "See BI's page",
+          "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/"
+        },
+        "resident": {
+          "portal_opens": "See BI's page",
+          "deadline": "1 March",
+          "deadline_month_day": [
+            3,
+            1
+          ],
+          "results": "See BI's page",
+          "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/"
+        },
+        "nordic": {
+          "portal_opens": "See BI's page",
+          "deadline": "1 March",
+          "deadline_month_day": [
+            3,
+            1
+          ],
+          "results": "See BI's page",
+          "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/"
+        }
+      },
+      "bachelor": {
+        "apply_via": "BI's own application portal",
+        "deadline_text": "1 March (international applicants), 15 April (Norwegian applicants)",
+        "deadline_month_day": {
+          "abroad": [
+            3,
+            1
+          ],
+          "eu": [
+            3,
+            1
+          ],
+          "resident": [
+            4,
+            15
+          ],
+          "nordic": [
+            4,
+            15
+          ]
+        },
+        "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/",
+        "note": "BI is private: admission is not through Samordna opptak. BI offers some bachelor's programmes in English."
+      },
+      "phd_url": "https://www.jobbnorge.no/en",
+      "single_url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/",
+      "domain": "bi.no",
+      "programmes_url": "https://www.bi.no/en/study-search/",
+      "focus": "Business school: business, economics, finance, management, marketing and related subjects.",
+      "subject_keywords": [
+        "business",
+        "econom",
+        "financ",
+        "account",
+        "audit",
+        "market",
+        "manag",
+        "leader",
+        "strateg",
+        "innovation",
+        "entrepreneur",
+        "law",
+        "analytics",
+        "data science",
+        "logistic",
+        "supply chain",
+        "human resource",
+        "hr",
+        "mba",
+        "organi",
+        "communication",
+        "sustainab",
+        "digital"
+      ]
+    },
+    {
+      "id": "uib",
+      "name": "University of Bergen (UiB)",
+      "city": "Bergen",
+      "type": "Public",
+      "apply_via": "Søknadsweb",
+      "apply_url": "https://fsweb.no/soknadsweb/",
+      "max_choices": "1 programme only",
+      "tuition": {
+        "amount_nok": null,
+        "text": "Set per programme and adjusted every year. Example: one programme was NOK 226 000 per year in 2026/2027.",
+        "url": "https://www4.uib.no/en/studies/admission-and-application/tuition-fee-for-international-students"
+      },
+      "english": {
+        "ielts": 6.5,
+        "toefl": 90,
+        "pte": 62,
+        "text": "IELTS Academic 6.5 (min 6.5 in each part), TOEFL iBT 90 or PTE Academic 62. Test max 2 years old at the deadline.",
+        "url": "https://www4.uib.no/en/studies/admission-and-application/english-language-requirements-for-masters-programmes-taught-in-english"
+      },
+      "documents": [
+        "Bachelor's diploma and transcript",
+        "English test result or proof of exemption",
+        "Proof of sufficient funds for living costs and tuition",
+        "Passport (photo page)"
+      ],
+      "notes": [
+        "Very competitive: about 8% of international applicants are admitted.",
+        "You can apply for only one master's programme."
+      ],
+      "info_url": "https://www4.uib.no/en/studies/admission-and-application/application-process-for-applicants-with-a-citizenship-from-outside-eueea-and-switzerland",
+      "master_deadlines": {
+        "abroad": {
+          "portal_opens": "1 November",
+          "deadline": "1 December (documents by 15 December)",
+          "deadline_month_day": [
+            12,
+            1
+          ],
+          "results": "By April",
+          "url": "https://www4.uib.no/en/studies/admission-and-application/application-process-for-applicants-with-a-citizenship-from-outside-eueea-and-switzerland"
+        },
+        "eu": {
+          "portal_opens": "1 February",
+          "deadline": "1 March",
+          "deadline_month_day": [
+            3,
+            1
+          ],
+          "results": "Late April to early May",
+          "url": "https://www.uib.no/en/studies/admission-and-application/application-procedure-for-eueeaswiss-applicants"
+        },
+        "resident": {
+          "portal_opens": "1 February",
+          "deadline": "15 April (1 March for early reply)",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "7 July",
+          "url": "https://www4.uib.no/en/studies/admission-and-application/application-procedure-for-nordic-citizens-and-applicants-residing-in-norway"
+        },
+        "nordic": {
+          "portal_opens": "1 February",
+          "deadline": "15 April (1 March for early reply)",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "7 July",
+          "url": "https://www4.uib.no/en/studies/admission-and-application/application-procedure-for-nordic-citizens-and-applicants-residing-in-norway"
+        }
+      },
+      "bachelor": {
+        "apply_via": "Samordna opptak (NUCAS)",
+        "deadline_text": "15 April (1 March for early admission)",
+        "deadline_month_day": {
+          "abroad": [
+            3,
+            1
+          ],
+          "eu": [
+            4,
+            15
+          ],
+          "resident": [
+            4,
+            15
+          ],
+          "nordic": [
+            4,
+            15
+          ]
+        },
+        "url": "https://www.samordnaopptak.no/",
+        "note": "Most bachelor's programmes at public universities are taught in Norwegian."
+      },
+      "phd_url": "https://www.jobbnorge.no/en",
+      "single_url": "https://www4.uib.no/en/studies/admission-and-application/application-process-for-applicants-with-a-citizenship-from-outside-eueea-and-switzerland",
+      "domain": "uib.no",
+      "programmes_url": "https://www.uib.no/en/studies/programmes",
+      "programmes_master_url": "https://www.uib.no/en/studies/programmes?study_level=master",
+      "focus": "Broad university: natural sciences, IT, medicine, law, humanities, social sciences, art and design."
+    }
+  ],
+  "national_programmes_url": "https://studyinnorway.no/study-opportunities"
+}

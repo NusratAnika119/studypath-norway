@@ -1,0 +1,10 @@
+{
+  "name": "StudyPath Norway",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt -r requirements-dev.txt",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "StudyPath Norway", "onAutoForward": "openBrowser" } },
+  "secrets": {
+    "GEMINI_API_KEY": { "description": "Free Google Gemini API key from https://aistudio.google.com" }
+  }
+}
