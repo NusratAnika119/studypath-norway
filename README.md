@@ -13,7 +13,7 @@ I went through this myself as an international student in Norway, so I built the
 
 ## Programme data
 
-`app/data/programmes.json` holds about 120 English-taught master's programmes from the five universities' official programme lists, each tagged with subject areas. A free-text subject is matched to these areas, so related programmes show up even when the name is different.
+`app/data/programmes.json` holds about 125 English-taught master's programmes from the five universities' official programme lists, each tagged with subject areas. A free-text subject is matched to these areas, so related programmes show up even when the name is different.
 
 ## How it was tested
 
@@ -80,11 +80,11 @@ flowchart LR
 |---|---|---|---|---|---|
 | University of Oslo (UiO) | Oslo | Public | 1 December | 1 March | 15 April |
 | OsloMet | Oslo | Public | 1 November | 15 April (1 March early) | 15 April (1 March early) |
-| NMBU | Ås | Public | 1 December | See NMBU | See NMBU |
+| NMBU | Ås | Public | 1 December | 15 April | 15 April |
 | BI Norwegian Business School | Oslo | Private | 1 March | 1 March | 1 March |
 | University of Bergen (UiB) | Bergen | Public | 1 December | 1 March | 15 April |
 
-Bachelor's programmes at public universities go through Samordna opptak (15 April, or 1 March for early admission). Data checked 22 December 2026.
+Bachelor's programmes at public universities go through Samordna opptak (15 April, or 1 March for early admission). Data checked 29 December 2026.
 
 ## Tech stack
 
@@ -102,6 +102,27 @@ Bachelor's programmes at public universities go through Samordna opptak (15 Apri
 3. `make dev` and open port **8000**
 
 No key? `make mock` runs the app without an AI model. The form and plan still work fully.
+
+**Windows (PowerShell):** `make` is not installed by default, so run the steps directly:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt -r requirements-dev.txt
+copy .env.example .env      # then set MODEL_PROVIDER in .env
+uvicorn app.main:app --reload --port 8000
+```
+
+## Put it online (free)
+
+The repo has a `render.yaml`, so it deploys on [Render](https://render.com)'s free plan:
+
+1. Render → **New → Blueprint** → pick this repo
+2. Paste your Gemini key into `GEMINI_API_KEY` when Render asks (it stays in Render, not in the code)
+3. Deploy, then open the `onrender.com` link
+
+On the free plan the app sleeps after 15 minutes without visitors, so the first visit after that takes about a minute.
+To protect the free key, chat is limited per visitor (`CHAT_PER_HOUR`) and for the whole site (`CHAT_PER_DAY`). The form and plan have no limit and never use the AI.
 
 ## Try these
 

@@ -1,0 +1,20 @@
+# One-click deploy on Render (free plan). The API key is added in Render's dashboard, never in this file.
+services:
+  - type: web
+    name: studypath-norway
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: MODEL_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL_ID
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CHAT_PER_HOUR
+        value: "20"
+      - key: CHAT_PER_DAY
+        value: "300"

@@ -1,0 +1,220 @@
+{
+  "checked": "2026-12-22",
+  "eu_eea_swiss": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "Switzerland"
+  ],
+  "nordic": [
+    "Denmark",
+    "Finland",
+    "Iceland",
+    "Norway",
+    "Sweden"
+  ],
+  "english_exempt": {
+    "source": "OsloMet's list for international master's programmes. Other universities have similar but not identical lists.",
+    "url": "https://www.oslomet.no/en/study/admission/english-proficiency-requirements-masters",
+    "upper_secondary_countries": [
+      "Australia",
+      "Bahamas",
+      "Barbados",
+      "Canada",
+      "Fiji",
+      "Guyana",
+      "Ireland",
+      "Jamaica",
+      "Kenya",
+      "Malta",
+      "Mauritius",
+      "New Zealand",
+      "Papua New Guinea",
+      "Samoa",
+      "Singapore",
+      "South Africa",
+      "Trinidad and Tobago",
+      "United Kingdom",
+      "United States"
+    ],
+    "one_year_university_countries": [
+      "United Kingdom",
+      "United States",
+      "Canada",
+      "Ireland",
+      "New Zealand",
+      "Australia"
+    ],
+    "conditional": {
+      "Cameroon": "Exempt with a bachelor's taught in English, or English at GCE O-level or A-level.",
+      "Ethiopia": "Exempt with a bachelor's degree taught in English.",
+      "Liberia": "Exempt with a bachelor's degree taught in English.",
+      "Philippines": "Exempt with a bachelor's degree taught in English.",
+      "Hong Kong": "Exempt with AS-level Use of English, grades A to C.",
+      "Macao": "Exempt with A-level English.",
+      "Malaysia": "Exempt with A-level English.",
+      "Namibia": "Exempt with A-level English, or a bachelor's taught in English."
+    },
+    "nordic_or_netherlands_degree": "A bachelor's taught in English, or one year of master's studies in English, in a Nordic country or the Netherlands.",
+    "national_url": "https://hkdir.no/en/foreign-education/lists-and-databases/higher-education-entrance-qualification-gsu/language-requirements-Higher-Education-Entrance-Qualification"
+  },
+  "tuition_rule": {
+    "text": "Since autumn 2023, students with citizenship from outside the EU/EEA and Switzerland pay tuition at Norwegian public universities. EU/EEA/Swiss citizens and exchange students from partner institutions do not. Some applicants are exempt because of residence in Norway or other close connections with Norway. Exemptions are applied for after admission.",
+    "url": "https://studyinnorway.no/tuition-fees-students-outside-eueea-and-switzerland"
+  },
+  "study_permit": {
+    "funds_per_year_nok": 170368,
+    "funds_per_month_nok": 15488,
+    "application_fee_nok": 5400,
+    "text": "After admission, non-EU/EEA students apply to UDI for a study permit. You must show at least NOK 15 488 per month (NOK 170 368 per year) for living costs, plus money for tuition if you have to pay it. The money must be in a Norwegian bank account or the university's deposit account, or come from loans or grants. A study permit lets you work up to 20 hours per week during studies and full-time in holidays.",
+    "url": "https://www.udi.no/en/want-to-apply/studies/studietillatelse/university-college-or-university/",
+    "fee_source": "University of Bergen (application fee 'currently NOK 5400')"
+  },
+  "steps": [
+    "Choose programmes and check each programme's specific admission requirements.",
+    "Take an English test if you are not exempt. Book early: results can take weeks.",
+    "Prepare documents as PDFs: diploma, transcript, English result, financing, passport.",
+    "Create a user in Søknadsweb (or BI's portal) when the application period opens.",
+    "Apply and upload every document before the deadline. Late documents are not considered.",
+    "Wait for results (usually March to April). Check Søknadsweb and your email.",
+    "Accept the offer, pay the first tuition instalment if required, and get your admission letter.",
+    "Apply to UDI for a study permit, pay the fee and book an appointment to hand in documents.",
+    "Find housing (student housing applications open early), then travel to Norway."
+  ],
+  "applicant_types": {
+    "nordic": "Norwegian or Nordic citizen",
+    "eu": "EU/EEA/Swiss citizen (not living in Norway)",
+    "resident": "Living in Norway with a residence permit (non-EU citizen)",
+    "abroad": "Non-EU citizen living outside Norway"
+  },
+  "permit_types": {
+    "permanent": "Permanent residence permit",
+    "family": "Family immigration",
+    "protection": "Protection (refugee) or humanitarian grounds",
+    "work": "Work or other temporary permit",
+    "study": "Study permit (already a student)"
+  },
+  "permit_rules": {
+    "nordic": {
+      "needs_study_permit": false,
+      "text": "Nordic citizens do not need a residence permit to study in Norway.",
+      "url": "https://www.udi.no/en/"
+    },
+    "eu": {
+      "needs_study_permit": false,
+      "text": "EU/EEA/Swiss citizens don't apply for a study permit, but must register with the police when they move to Norway.",
+      "url": "https://www.udi.no/en/"
+    },
+    "resident_other_grounds": {
+      "needs_study_permit": false,
+      "text": "If you already live in Norway on other grounds (family immigration, humanitarian grounds, protection or a permanent permit), the study permit rules don't apply to you. You study on your current permit.",
+      "url": "https://www.udiregelverk.no/en/documents/udi-guidelines/udi-2010-101/"
+    },
+    "resident_work": {
+      "needs_study_permit": null,
+      "text": "A work or other temporary permit may not cover full-time study. Check with UDI whether you need a new permit. If you do, apply for early admission (1 March) so you have time to apply to UDI.",
+      "url": "https://www4.uib.no/en/studies/admission-and-application/application-procedure-for-nordic-citizens-and-applicants-residing-in-norway"
+    },
+    "resident_study": {
+      "needs_study_permit": null,
+      "text": "You can renew or change your study permit for a new programme. Renew through the police where you live, before your current permit expires.",
+      "url": "https://www.usn.no/english/usn-faq/for-international-students/do-i-need-a-study-permit"
+    },
+    "abroad": {
+      "needs_study_permit": true,
+      "text": "You need a study permit from UDI before you travel. You must be admitted to full-time, campus-based study. Online study and Norwegian language courses generally don't qualify.",
+      "url": "https://www.udi.no/en/answer-pages/answers-study-permits/"
+    }
+  },
+  "tuition_exemptions": {
+    "text": "Non-EU students can be exempt from tuition if they have: a permanent residence permit, residence due to protection, strong humanitarian grounds or a special connection to Norway, a family immigration permit, or a permit as a family member of an EU/EEA citizen (who lives in Norway on other grounds than study). Students with a work or other renewable permit may have to pay. You apply for exemption after accepting an offer.",
+    "exempt_permits": [
+      "permanent",
+      "family",
+      "protection"
+    ],
+    "url": "https://studyinnorway.no/tuition-fees-students-outside-eueea-and-switzerland",
+    "url2": "https://student.oslomet.no/en/exemption-tuition-fees"
+  },
+  "levels": {
+    "bachelor": {
+      "name": "Bachelor's degree",
+      "text": "Public universities admit bachelor's students through Samordna opptak (NUCAS). Most bachelor's programmes are taught in Norwegian. The ordinary deadline is 15 April. Non-EU applicants who need a residence permit can apply for early admission by 1 March.",
+      "url": "https://www.uio.no/english/studies/admission/residing-applicants/"
+    },
+    "master": {
+      "name": "Master's degree",
+      "text": "You apply directly to each university, usually in Søknadsweb. Deadlines depend on your citizenship and where you live.",
+      "url": "https://studyinnorway.no/study-opportunities"
+    },
+    "phd": {
+      "name": "PhD",
+      "text": "PhD candidates in Norway are usually not students: they are employed by the university and paid a salary, with no tuition. You apply for advertised PhD positions, often on Jobbnorge, and deadlines vary by position. Because it is a job, non-EU candidates usually need a work-related permit, not a study permit (check UDI).",
+      "url": "https://studyinnorway.no/would-you-work-norway-after-completing-your-degree"
+    },
+    "single": {
+      "name": "Single courses or one-year programme",
+      "text": "Single courses are only offered when places are free after degree students choose. Many universities say non-EU applicants who need a study permit cannot apply for single courses. Non-EU students pay tuition for single courses too. One-year programmes (årsstudium) usually go through Samordna opptak with the 15 April deadline.",
+      "url": "https://uio.no/english/studies/admission/single-courses",
+      "url2": "https://playground.uis.no/en/single-courses"
+    }
+  },
+  "norwegian_requirement": {
+    "text": "Programmes taught in Norwegian require Norwegian at B2 level, for example Norskprøven with B2 in all four parts (reading, listening, writing, speaking), or certain combinations with Bergenstesten. Norwegian upper secondary school or 60 credits of Norwegian for foreign students also count.",
+    "url": "https://hkdir.no/en/foreign-education/lists-and-databases/higher-education-entrance-qualification-gsu/language-requirements-Higher-Education-Entrance-Qualification"
+  },
+  "steps_by_level": {
+    "phd": [
+      "Find PhD positions in your field on Jobbnorge, EURAXESS and university vacancy pages.",
+      "Read the position's requirements: relevant master's degree, grades, English and research proposal if asked.",
+      "Prepare CV, master's diploma and transcript, references and a short project description or motivation letter.",
+      "Apply before the position's deadline (each position has its own).",
+      "Interview, then accept the job offer.",
+      "Apply for admission to the PhD programme after you start (usually within a few months).",
+      "Non-EU: apply to UDI for the right residence permit for the job before you travel."
+    ],
+    "single": [
+      "Check that your situation allows single courses (non-EU applicants abroad usually can't use them for a study permit).",
+      "Find courses with free places in the course catalogue of each university.",
+      "Apply in Søknadsweb in the single-course period for the semester.",
+      "Pay the semester fee, and tuition if you are a non-EU citizen without exemption."
+    ],
+    "bachelor": [
+      "Check the admission requirements (GSU list) for your country's school diploma.",
+      "Check the language requirement: Norwegian B2 for Norwegian-taught programmes, and English.",
+      "Choose programmes and rank them in Samordna opptak (opens 1 February).",
+      "Apply by 15 April, or by 1 March for early admission if you need a residence permit.",
+      "Upload your documents before the deadline.",
+      "Get your offer in July and accept it.",
+      "Non-EU applicants who need a permit: apply to UDI right after the offer."
+    ]
+  },
+  "udi_country_url": "https://www.udi.no/en/want-to-apply/studies/studietillatelse/university-college-or-university/?c={code}"
+}
