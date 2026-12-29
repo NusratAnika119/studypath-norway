@@ -191,8 +191,9 @@ details ul { margin: 6px 0 0; padding-left: 1.2em; }
 .dl-list li:first-child { border-top: 0; }
 .dl-list li.dim { opacity: .55; }
 .dl-date { color: var(--gold); font-weight: 700; font-size: 16px; min-width: 110px; }
-.dl-unis b { color: #fff; }
-.dl-unis .unfit { opacity: .55; }
+.dl-unis { font-size: 14px; }
+.dl-unis b { color: #fff; font-size: 14px; font-weight: 600; }
+.dl-unis .unfit { color: #fff; font-size: 14px; font-weight: 400; opacity: .5; }
 .dl-left { font-size: 12.5px; opacity: .8; margin-left: auto; }
 .dl-note { font-size: 12px; opacity: .75; margin-top: 4px; }
 .udi-check { padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.04); font-size: 13.5px; }

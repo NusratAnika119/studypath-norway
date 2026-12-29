@@ -116,6 +116,15 @@ def chat(body: ChatRequest, request: Request):
         raise HTTPException(502, "The AI model did not answer. Please try again in a moment.")
 
 
+@app.middleware("http")
+async def no_stale_files(request: Request, call_next):
+    """Make browsers check for a new version of the page, styles and script, so updates show at once."""
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
