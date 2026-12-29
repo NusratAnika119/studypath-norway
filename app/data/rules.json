@@ -216,5 +216,15 @@
       "Non-EU applicants who need a permit: apply to UDI right after the offer."
     ]
   },
-  "udi_country_url": "https://www.udi.no/en/want-to-apply/studies/studietillatelse/university-college-or-university/?c={code}"
+  "udi_country_url": "https://www.udi.no/en/want-to-apply/studies/studietillatelse/university-college-or-university/?c={code}",
+  "gsu": {
+    "text": "For a bachelor's, your school education must match Norway's entry level (GSU). Many countries need more than 12 years of school, for example one year of university passed.",
+    "url": "https://hkdir.no/en/foreign-education/lists-and-databases/higher-education-entrance-qualification-gsu",
+    "by_country": {
+      "Bangladesh": {
+        "text": "Higher Secondary Certificate (HSC) plus 1 year of university studies, completed and passed. HSC alone is not enough.",
+        "url": "https://www.uio.no/english/studies/summerschool/admission/academic-requirements/documentation-requirements/bachelor/bangladesh.html"
+      }
+    }
+  }
 }

@@ -189,7 +189,8 @@ function permitCard(p) {
   const funds = s.funds_per_year_nok
     ? `<p><b>${nok(s.funds_per_year_nok)} per year</b> for living costs, plus tuition. Application fee about ${nok(s.application_fee_nok)}.</p>` : "";
   const udiBtn = s.udi_country_url
-    ? `<button class="ghost-btn no-print" id="udiBtn" type="button">Read UDI's rules for ${esc(p.citizenship)}</button><div id="udiBox"></div>` : "";
+    ? `<p class="udi-check">UDI decides every permit. Before you pay any fees, check UDI's page for your citizenship: ${link(s.udi_country_url, "UDI's rules for " + p.citizenship)}</p>
+       <button class="ghost-btn no-print" id="udiBtn" type="button">Show UDI's rules here</button><div id="udiBox"></div>` : "";
   return `<div class="sum ${need === true ? "info" : need === false ? "ok" : "warn"}"><h3>Residence and permit</h3>
     <div class="big">${esc(big)}</div><p>${esc(s.text)}</p>${funds}
     <p class="small">${link(s.url, "Source")} ${link(s.funds_url, "UDI requirements")}</p>${udiBtn}</div>`;
@@ -237,7 +238,7 @@ const UNI_SHORT = { uio: "UiO", oslomet: "OsloMet", uib: "UiB", nmbu: "NMBU", bi
 
 function programmeList(list, withUni) {
   return `<ul class="prog-list">${list.map((m) => `<li>${link(m.url, m.name)}${withUni ? ` <span class="muted">· ${esc(UNI_SHORT[m.uni] || m.uni)}</span>` : ""}
-    ${m.match === "exact" ? `<span class="tag exact">Exact match</span>` : `<span class="tag">Related</span>`}
+    ${m.match === "exact" ? `<span class="tag exact">Exact match</span>` : m.match === "english" ? `<span class="tag exact">Taught in English</span>` : `<span class="tag">Related</span>`}
     ${m.fee_nok ? `<span class="muted small"> · NOK ${Number(m.fee_nok).toLocaleString("nb-NO")}/year if you pay tuition</span>` : ""}
     ${m.note ? `<div class="muted small">${esc(m.note)}</div>` : ""}</li>`).join("")}</ul>`;
 }
@@ -247,10 +248,17 @@ function programmeBlock(u, level) {
   if (!pr || level === "phd") return "";
   const notes = pr.notes.map((n) => `<p class="missed">⚠️ ${esc(n)}</p>`).join("");
   const subj = state.lastSubject;
+  const head = level === "bachelor" && pr.english_count !== null
+    ? `<div class="prog-head">Bachelor's taught in English here: ${pr.english_count === 0 ? "none" : pr.english_count}</div>` : "";
   const matches = pr.matches.length
-    ? `<div class="prog-head">Programmes for “${esc(subj)}”</div>${programmeList(pr.matches, false)}` : "";
-  return `${notes}<div class="programmes"><span>Programmes</span>${matches || esc(pr.focus)}
-    <div class="small">${link(pr.list_url, subj ? "See all programmes here" : "Find programmes")}</div></div>`;
+    ? `${subj && pr.matches[0].match !== "english" ? `<div class="prog-head">Programmes for “${esc(subj)}”</div>` : ""}${programmeList(pr.matches, false)}` : "";
+  const body = level === "bachelor" ? (matches || `<div class="small">${esc(pr.english_text || "")}</div>`) : (matches || esc(pr.focus));
+  const listLink = level === "bachelor"
+    ? link(pr.english_url, "Source: language of teaching")
+    : link(pr.list_url, subj ? "See all programmes here" : "Find programmes");
+  const all = pr.all_url ? ` · ${link(pr.all_url, "All programmes here, also Norwegian-taught (utdanning.no)")}` : "";
+  return `${notes}<div class="programmes"><span>Programmes</span>${head}${body}
+    <div class="small">${listLink}${all}</div></div>`;
 }
 
 function topProgrammesCard(p) {
@@ -263,6 +271,31 @@ function topProgrammesCard(p) {
     <p class="small">English-taught master's from each university's official list. Always check the programme's admission requirements. ${link(p.national_programmes_url, "More in all of Norway")}</p></div>`;
 }
 
+function deadlineOverview(p) {
+  const groups = p.deadline_overview || [];
+  if (!groups.length) return "";
+  const rows = groups.map((g) => {
+    const names = g.universities.map((u) => u.fits
+      ? `<b>${esc(UNI_SHORT[u.id] || u.name)}</b>`
+      : `<span class="unfit" title="No matching programme found">${esc(UNI_SHORT[u.id] || u.name)}</span>`).join(", ");
+    return `<li class="${g.all_unfit ? "dim" : ""}"><span class="dl-date">${fmtDate(g.date)}</span>
+      <span class="dl-unis">${names}</span>
+      <span class="dl-left">${g.days_left} days left · starts ${esc(g.starts)}</span></li>`;
+  }).join("");
+  const anyUnfit = groups.some((g) => g.universities.some((u) => !u.fits));
+  return `<div class="next-dl"><span>Your deadlines</span><ul class="dl-list">${rows}</ul>
+    ${anyUnfit ? `<div class="dl-note">Grey: no matching programme found there.</div>` : ""}</div>`;
+}
+
+function gsuCard(g) {
+  if (!g) return "";
+  const own = g.country_text
+    ? `<p><b>From ${esc(g.country)}:</b> ${esc(g.country_text)} ${link(g.country_url, "Source")}</p>`
+    : `<p>Look up ${esc(g.country)} in the GSU list to see what you need.</p>`;
+  return `<div class="sum warn"><h3>School level for a bachelor's</h3><div class="big">Check the GSU list</div>
+    <p>${esc(g.text)}</p>${own}<p class="small">${link(g.url, "GSU list (HK-dir)")}</p></div>`;
+}
+
 function renderPlan(p) {
   state.lastSubject = p.subject || "";
   $("planEmpty").hidden = true;
@@ -271,8 +304,7 @@ function renderPlan(p) {
   const showEnglish = p.level !== "phd";
   const warnings = p.warnings.length
     ? `<div class="warnbox" role="alert">${p.warnings.map((w) => `<p>⚠️ ${esc(w.text)}${w.suggestion ? ` <button type="button" class="link-btn" data-fill="${w.field}" data-value="${esc(w.suggestion)}" data-rebuild="1">Use ${esc(w.suggestion)}</button>` : ""}</p>`).join("")}</div>` : "";
-  const nd = p.next_deadline
-    ? `<div class="next-dl"><span>Your next deadline</span><b>${fmtDate(p.next_deadline.date)}</b> · ${esc(p.next_deadline.university)} · ${p.next_deadline.days_left} days left · starts ${esc(p.next_deadline.starts)}</div>` : "";
+  const nd = deadlineOverview(p);
   el.innerHTML = `
     <div class="plan-head">
       <div>
@@ -283,7 +315,7 @@ function renderPlan(p) {
     </div>
     ${warnings}${nd}${topProgrammesCard(p)}
     <div class="sum info" style="margin-top:14px"><h3>How it works</h3><p>${esc(p.level_info.text)}</p><p class="small">${link(p.level_info.url, "Source")}</p></div>
-    <div class="summary">${permitCard(p)}${feeCard(p)}${showEnglish ? englishCard(p.english) : ""}${norwegianCard(p.norwegian)}</div>
+    <div class="summary">${permitCard(p)}${gsuCard(p.gsu)}${feeCard(p)}${showEnglish ? englishCard(p.english) : ""}${norwegianCard(p.norwegian)}</div>
     <h3 class="section-title">${p.level === "phd" ? "Where to look for PhD positions" : "Universities, soonest deadline first"}</h3>
     ${p.level !== "phd" ? `<p class="small" style="margin-top:-6px">${link(p.national_programmes_url, "Search all English-taught programmes in Norway (Study in Norway)")}</p>` : ""}
     ${p.level === "bachelor" || p.level === "master" ? `<p class="muted small" style="margin-top:-6px">Deadlines shown are the ones for your situation. Next deadlines assume the same dates as this year.</p>` : ""}

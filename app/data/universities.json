@@ -98,14 +98,58 @@
           ]
         },
         "url": "https://www.uio.no/english/studies/admission/residing-applicants/",
-        "note": "All bachelor's degree programmes at UiO are taught in Norwegian."
+        "note": "All UiO bachelor's programmes except Technology Systems are taught in Norwegian."
       },
       "phd_url": "https://www.jobbnorge.no/en",
       "single_url": "https://uio.no/english/studies/admission/single-courses",
       "domain": "uio.no",
       "programmes_url": "https://www.uio.no/english/studies/programmes/",
       "focus": "Broad university: humanities, law, medicine, natural sciences, informatics, social sciences.",
-      "english_bachelor_note": "All bachelor's programmes at UiO are taught in Norwegian. English-taught programmes are at master's and PhD level."
+      "english_bachelor_note": "UiO has one bachelor's taught in English (Technology Systems: Science and Engineering). All other bachelor's programmes are taught in Norwegian.",
+      "bachelor_english": {
+        "count": 1,
+        "text": "UiO has one bachelor's taught in English. All other bachelor's programmes are taught in Norwegian.",
+        "url": "https://www.uio.no/english/studies/admission/index.html",
+        "route": {
+          "apply_via": "Søknadsweb (applicants without Norwegian)",
+          "deadline_text": "1 December (applicants without Norwegian; portal opens 15 October)",
+          "deadline_month_day": {
+            "abroad": [
+              12,
+              1
+            ],
+            "eu": [
+              12,
+              1
+            ],
+            "resident": [
+              12,
+              1
+            ],
+            "nordic": [
+              4,
+              15
+            ]
+          },
+          "url": "https://www.uio.no/english/studies/programmes/technology-systems/admission/admission-no-norwegian.html"
+        },
+        "programmes": [
+          {
+            "name": "Technology Systems: Science and Engineering",
+            "url": "https://www.uio.no/english/studies/programmes/technology-systems/",
+            "tags": [
+              "electrical",
+              "physics",
+              "robotics",
+              "energy",
+              "space",
+              "computing"
+            ],
+            "fee_nok": 218000
+          }
+        ]
+      },
+      "all_programmes_url": "https://utdanning.no/org/uio.no"
     },
     {
       "id": "oslomet",
@@ -203,14 +247,23 @@
           ]
         },
         "url": "https://www.samordnaopptak.no/",
-        "note": "Most bachelor's programmes at public universities are taught in Norwegian."
+        "note": "OsloMet's bachelor's programmes are taught in Norwegian."
       },
       "phd_url": "https://oslomet.no/en/research/phd",
       "single_url": "https://oslomet.no/en/study/admission/admission-master",
       "domain": "oslomet.no",
       "programmes_url": "https://www.oslomet.no/en/study/study-programmes",
       "programmes_master_url": "https://www.oslomet.no/en/study/study-programmes?education_type=7",
-      "focus": "Professions: health, social work, teaching, engineering and IT, art and design, business, journalism."
+      "focus": "Professions: health, social work, teaching, engineering and IT, art and design, business, journalism.",
+      "bachelor_english": {
+        "count": 0,
+        "text": "We found no full bachelor's degree taught in English at OsloMet. Bachelor's programmes are taught in Norwegian and need Norwegian at B2 level. Some single semesters for exchange students are in English.",
+        "url": "https://www.oslomet.no/en/study/study-programmes",
+        "route": null,
+        "programmes": []
+      },
+      "english_bachelor_note": "We found no full bachelor's degree taught in English at OsloMet. Bachelor's programmes need Norwegian at B2 level.",
+      "all_programmes_url": "https://utdanning.no/org/oslomet.no"
     },
     {
       "id": "nmbu",
@@ -314,7 +367,49 @@
       "domain": "nmbu.no",
       "programmes_url": "https://nmbu.no/en/students/study-programmes-and-admission",
       "focus": "Life sciences: food, environment, climate, plants and animals, veterinary science, economics, data science.",
-      "english_bachelor_note": "NMBU has only one bachelor's taught in English: International Environment and Development Studies."
+      "english_bachelor_note": "NMBU has only one bachelor's taught in English: International Environment and Development Studies.",
+      "bachelor_english": {
+        "count": 1,
+        "text": "NMBU has one bachelor's taught in English: International Environment and Development Studies.",
+        "url": "https://nmbu.no/en/studies/application-procedures-study-programmes-taught-english",
+        "route": {
+          "apply_via": "Søknadsweb (international applicants)",
+          "deadline_text": "1 December for international applicants, including EU/EEA (15 April with Norwegian upper secondary school)",
+          "deadline_month_day": {
+            "abroad": [
+              12,
+              1
+            ],
+            "eu": [
+              12,
+              1
+            ],
+            "resident": [
+              12,
+              1
+            ],
+            "nordic": [
+              4,
+              15
+            ]
+          },
+          "url": "https://nmbu.no/en/studies/application-procedures-study-programmes-taught-english"
+        },
+        "programmes": [
+          {
+            "name": "International Environment and Development Studies",
+            "url": "https://www.nmbu.no/en/studies/study-options/bachelor/international_environment_and_development_studies/node/18170",
+            "tags": [
+              "environment",
+              "development",
+              "social",
+              "politics"
+            ],
+            "fee_nok": 80000
+          }
+        ]
+      },
+      "all_programmes_url": "https://utdanning.no/org/nmbu.no"
     },
     {
       "id": "bi",
@@ -442,7 +537,55 @@
         "communication",
         "sustainab",
         "digital"
-      ]
+      ],
+      "bachelor_english": {
+        "count": 3,
+        "text": "BI has three bachelor's programmes taught in English.",
+        "url": "https://www.bi.no/en/programmes-and-individual-courses/bachelor-programmes/",
+        "route": null,
+        "programmes": [
+          {
+            "name": "Bachelor in Business Administration (BBA)",
+            "url": "https://www.bi.no/en/programmes-and-individual-courses/bachelor-programmes/business-administration/",
+            "tags": [
+              "business",
+              "management",
+              "economics",
+              "finance",
+              "marketing"
+            ],
+            "fee_nok": 144000
+          },
+          {
+            "name": "Bachelor in Data Science for Business",
+            "url": "https://www.bi.no/en/programmes-and-individual-courses/bachelor-programmes/bachelor-in-data-science-for-business/",
+            "tags": [
+              "data",
+              "business",
+              "computing",
+              "ai",
+              "math"
+            ],
+            "fee_nok": 144000
+          },
+          {
+            "name": "Bachelor in Digital Business",
+            "url": "https://www.bi.no/en/programmes-and-individual-courses/bachelor-programmes/bachelor-in-digital-business/",
+            "tags": [
+              "business",
+              "computing",
+              "management"
+            ],
+            "fee_nok": 144000
+          }
+        ]
+      },
+      "all_programmes_url": "https://utdanning.no/org/bi.no",
+      "bachelor_tuition": {
+        "amount_nok": 144000,
+        "text": "NOK 144 000 per year for the three English-taught bachelor's (2027/2028, outside EU/EEA/Switzerland). EU/EEA/Swiss and domestic: NOK 110 700.",
+        "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/tuition-fees/tuition-fee-bachelor-of-business-administration/"
+      }
     },
     {
       "id": "uib",
@@ -539,14 +682,23 @@
           ]
         },
         "url": "https://www.samordnaopptak.no/",
-        "note": "Most bachelor's programmes at public universities are taught in Norwegian."
+        "note": "All UiB bachelor's programmes are taught in Norwegian."
       },
       "phd_url": "https://www.jobbnorge.no/en",
       "single_url": "https://www4.uib.no/en/studies/admission-and-application/application-process-for-applicants-with-a-citizenship-from-outside-eueea-and-switzerland",
       "domain": "uib.no",
       "programmes_url": "https://www.uib.no/en/studies/programmes",
       "programmes_master_url": "https://www.uib.no/en/studies/programmes?study_level=master",
-      "focus": "Broad university: natural sciences, IT, medicine, law, humanities, social sciences, art and design."
+      "focus": "Broad university: natural sciences, IT, medicine, law, humanities, social sciences, art and design.",
+      "bachelor_english": {
+        "count": 0,
+        "text": "UiB has no bachelor's programmes taught in English. All are taught in Norwegian and need Norwegian at B2 level. Subjects called English, Chinese and so on are language subjects, not English-taught programmes.",
+        "url": "https://www.uib.no/nb/node/48874",
+        "route": null,
+        "programmes": []
+      },
+      "english_bachelor_note": "UiB has no bachelor's taught in English. All bachelor's programmes need Norwegian at B2 level.",
+      "all_programmes_url": "https://utdanning.no/org/uib.no"
     }
   ],
   "national_programmes_url": "https://studyinnorway.no/study-opportunities"

@@ -238,6 +238,10 @@ def _tuition_for(u: dict, fees: dict, level: str = "master") -> dict:
         if level == "single":
             return {"amount_nok": None, "url": u["tuition"]["url"],
                     "text": "Single courses have their own fees, different from full programmes. See the fee page."}
+        if level == "bachelor":
+            return u.get("bachelor_tuition") or {
+                "amount_nok": None, "url": u["tuition"]["url"],
+                "text": "Bachelor's fees are set per programme. Where we know it, the fee is shown next to the programme."}
         return u["tuition"]
     if u["type"] == "Private":
         return {"amount_nok": None, "url": u["tuition"]["url"],
@@ -260,7 +264,8 @@ def subject_topics(subject: str) -> set[str]:
     return found
 
 
-def match_programmes(subject: str, uni_id: str | None = None, limit: int = 5) -> list[dict]:
+def match_programmes(subject: str, uni_id: str | None = None, limit: int = 5,
+                     pool: list[dict] | None = None) -> list[dict]:
     """Programmes that fit the subject. An exact name match comes first, then related programmes."""
     subject = subject.strip()
     if not subject:
@@ -269,8 +274,8 @@ def match_programmes(subject: str, uni_id: str | None = None, limit: int = 5) ->
     topics = subject_topics(subject)
     words = {w for w in re.findall(r"[a-z]+", s_low) if len(w) > 2 and w not in _GENERIC_WORDS}
     out = []
-    for p in programmes_data()["programmes"]:
-        if uni_id and p["uni"] != uni_id:
+    for p in (pool if pool is not None else programmes_data()["programmes"]):
+        if uni_id and p.get("uni", uni_id) != uni_id:
             continue
         name = p["name"].lower()
         exact = s_low in name or (len(name) > 4 and name.split(" (")[0] in s_low)
@@ -284,25 +289,50 @@ def match_programmes(subject: str, uni_id: str | None = None, limit: int = 5) ->
     return out[:limit]
 
 
-def _programmes(u: dict, level: str, subject: str, teaching_language: str) -> dict:
+def _programmes(u: dict, level: str, subject: str, teaching_language: str, applicant_type: str = "") -> dict:
     """Programmes in the person's subject, plus warnings when the subject or language won't fit."""
     subject = subject.strip()
     list_url = u.get("programmes_master_url") if level == "master" else None
     out = {"list_url": list_url or u["programmes_url"], "focus": u["focus"], "matches": [], "notes": [],
-           "mismatch": False}
+           "mismatch": False, "english_count": None, "english_text": None, "english_url": None,
+           "all_url": None, "uni_short": u["id"]}
+    in_norway = applicant_type in ("resident", "nordic")
+    wants_norwegian = teaching_language in ("norwegian", "both")
+    if level in ("bachelor", "master") and (in_norway or wants_norwegian):
+        out["all_url"] = u.get("all_programmes_url")
     if subject and level == "master":
         out["matches"] = match_programmes(subject, u["id"])
         if not out["matches"]:
             out["mismatch"] = True
             out["notes"].append(f"We found no English-taught master's here that matches {subject}. "
                                 "Browse the full list to be sure.")
+    elif level == "bachelor":
+        be = u.get("bachelor_english") or {"count": 0, "programmes": [], "text": "", "url": u["programmes_url"]}
+        out.update(english_count=be["count"], english_text=be["text"], english_url=be["url"], list_url=be["url"])
+        pool = [{**p, "uni": u["id"]} for p in be["programmes"]]
+        if teaching_language == "english":
+            if not pool:
+                out["mismatch"] = True
+                out["notes"].append(f"No bachelor's taught in English at {u['name']}. "
+                                    "You need Norwegian at B2 level for its programmes.")
+            elif subject:
+                out["matches"] = match_programmes(subject, u["id"], pool=pool)
+                if not out["matches"]:
+                    out["mismatch"] = True
+                    names = ", ".join(p["name"] for p in pool)
+                    out["notes"].append(f"No English-taught bachelor's in {subject} here. In English it offers: {names}.")
+            else:
+                out["matches"] = [{**p, "match": "english", "score": 0} for p in pool]
+        elif subject:
+            kw = u.get("subject_keywords")
+            if kw and not any(k in subject.lower() for k in kw):
+                out["mismatch"] = True
+                out["notes"].append(f"{u['name']} is a business school, so it may not offer {subject}.")
     elif subject:
         kw = u.get("subject_keywords")
         if kw and not any(k in subject.lower() for k in kw):
             out["mismatch"] = True
             out["notes"].append(f"{u['name']} is a business school, so it may not offer {subject}.")
-    if level == "bachelor" and teaching_language == "english" and u.get("english_bachelor_note"):
-        out["notes"].append(u["english_bachelor_note"])
     return out
 
 
@@ -310,7 +340,7 @@ def _card(u: dict, level: str, applicant_type: str, fees: dict, today: date,
           subject: str = "", teaching_language: str = "english") -> dict:
     base = {k: u[k] for k in ("id", "name", "city", "type", "info_url", "notes")}
     base["tuition"] = _tuition_for(u, fees, level)
-    base["programmes"] = _programmes(u, level, subject, teaching_language)
+    base["programmes"] = _programmes(u, level, subject, teaching_language, applicant_type)
     md_for_missed = None
     base["english"] = u["english"]
     if level == "master":
@@ -322,10 +352,16 @@ def _card(u: dict, level: str, applicant_type: str, fees: dict, today: date,
                      "deadline_url": md["url"], "documents": u["documents"]})
     elif level == "bachelor":
         b = u["bachelor"]
+        route = (u.get("bachelor_english") or {}).get("route") if teaching_language == "english" else None
+        if route:
+            b = {**b, "apply_via": route["apply_via"], "deadline_text": route["deadline_text"],
+                 "deadline_month_day": route["deadline_month_day"], "url": route["url"]}
         dl = _next_deadline(b["deadline_month_day"][applicant_type], today)
         md_for_missed = b["deadline_month_day"][applicant_type]
-        base.update({"apply_via": b["apply_via"], "apply_url": b["url"], "max_choices": "See Samordna opptak",
-                     "portal_opens": "1 February", "deadline": b["deadline_text"], "results": "July",
+        base.update({"apply_via": b["apply_via"], "apply_url": b["url"],
+                     "max_choices": "See Samordna opptak" if "Samordna" in b["apply_via"] else "See the application page",
+                     "portal_opens": "15 October" if route else "1 February", "deadline": b["deadline_text"],
+                     "results": "See the application page" if route else "July",
                      "deadline_url": b["url"], "documents": ["Upper secondary diploma and transcripts",
                                                              "Language documentation (Norwegian and/or English)",
                                                              "Passport or ID"],
@@ -350,6 +386,22 @@ def _card(u: dict, level: str, applicant_type: str, fees: dict, today: date,
     base["starts"] = f"August {_intake_year(dl)}" if dl else None
     base["missed"] = _missed(md_for_missed, today)
     return base
+
+
+def deadline_groups(cards: list[dict]) -> list[dict]:
+    """All deadlines on one list: same date together, soonest first. Schools without the subject are flagged."""
+    groups: dict[str, dict] = {}
+    for c in cards:
+        if not c.get("next_deadline"):
+            continue
+        g = groups.setdefault(c["next_deadline"], {"date": c["next_deadline"], "days_left": c["days_left"],
+                                                    "starts": c["starts"], "universities": []})
+        g["universities"].append({"id": c["id"], "name": c["name"], "fits": not c["subject_mismatch"]})
+    out = sorted(groups.values(), key=lambda g: g["date"])
+    for g in out:
+        g["universities"].sort(key=lambda x: not x["fits"])
+        g["all_unfit"] = not any(x["fits"] for x in g["universities"])
+    return out
 
 
 # ---------- Plan ----------
@@ -393,6 +445,14 @@ def build_plan(citizenship: str, education_country: str, city_choice: list[str] 
     upcoming = [c for c in cards if c["days_left"] is not None and not c["subject_mismatch"]]
     next_deadline = ({"university": upcoming[0]["name"], "date": upcoming[0]["next_deadline"],
                       "days_left": upcoming[0]["days_left"], "starts": upcoming[0]["starts"]} if upcoming else None)
+    deadline_overview = deadline_groups(cards)
+
+    gsu = None
+    if level == "bachelor" and applicant_type != "nordic":
+        g = r["gsu"]
+        own = g["by_country"].get(norm_country(education_country))
+        gsu = {"text": g["text"], "url": g["url"], "country": norm_country(education_country),
+               "country_text": own["text"] if own else None, "country_url": own["url"] if own else None}
 
     norwegian_needed = level in ("bachelor", "single") or teaching_language in ("norwegian", "both")
     steps = r["steps_by_level"].get(level, r["steps"])
@@ -417,6 +477,8 @@ def build_plan(citizenship: str, education_country: str, city_choice: list[str] 
         "permit": permit,
         "universities": cards,
         "next_deadline": next_deadline,
+        "deadline_overview": deadline_overview,
+        "gsu": gsu,
         "warnings": warnings,
         "steps": steps,
         "disclaimer": "Requirements, fees and deadlines change every year. Always confirm on the official page "

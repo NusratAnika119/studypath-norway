@@ -104,9 +104,11 @@ def test_business_school_warns_for_non_business_subject():
     assert bi("Finance")["programmes"]["notes"] == []
 
 
-def test_english_bachelor_warning_for_uio():
+def test_english_bachelor_warning_for_uib():
+    uib = next(u for u in plan("Germany", applicant_type="eu", level="bachelor")["universities"] if u["id"] == "uib")
+    assert any("Norwegian" in n for n in uib["programmes"]["notes"])
     uio = next(u for u in plan("Germany", applicant_type="eu", level="bachelor")["universities"] if u["id"] == "uio")
-    assert any("Norwegian" in n for n in uio["programmes"]["notes"])
+    assert [m["name"] for m in uio["programmes"]["matches"]] == ["Technology Systems: Science and Engineering"]
 
 
 def test_no_subject_still_works():

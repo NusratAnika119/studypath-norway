@@ -31,7 +31,11 @@ Besides the unit tests, the app was tested by acting as real users (`tests/test_
 | Phone screen (390 px) | No sideways scrolling |
 | Wants "Electrical Engineering" (OsloMet has no master with that name) | Shows related programmes like Electronics and Biomedical Systems and Robotics and Control (ACIT), with direct links |
 | Wants Nursing, but BI is a business school | Schools with no matching programme move to the bottom with a warning |
-| Wants a bachelor's in English at UiO | Warned that all UiO bachelor's are taught in Norwegian |
+| Wants a bachelor's in English | Each university says how many bachelor's it teaches in English (UiO 1, NMBU 1, BI 3, UiB and OsloMet none), with the source |
+| Wants Electrical Engineering as a bachelor's in English | UiO's Technology Systems shows as related, with its own 1 December deadline and fee; the others are marked as not offering it |
+| Lives in Norway | Gets a link to every programme at each university, Norwegian-taught ones too (utdanning.no) |
+| Bachelor's from Bangladesh | Told that HSC alone is not enough (HSC + 1 year of university, GSU list) and given UDI's page for Bangladesh |
+| Several universities share a deadline | All deadlines shown together, grouped by date, soonest first |
 
 ## What it does
 

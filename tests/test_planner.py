@@ -83,10 +83,41 @@ def test_udi_country_link():
 
 
 def test_bachelor_needs_norwegian_and_uses_samordna():
-    p = plan(applicant_type="resident", permit_type="permanent", level="bachelor")
+    p = plan(applicant_type="resident", permit_type="permanent", level="bachelor", teaching_language="norwegian")
     assert p["norwegian"] is not None
     uio = next(u for u in p["universities"] if u["id"] == "uio")
     assert "Samordna" in uio["apply_via"]
+    assert uio["programmes"]["all_url"].startswith("https://utdanning.no/")  # lives in Norway: full list
+
+
+def test_english_bachelor_uses_its_own_route_and_deadline():
+    p = plan(applicant_type="abroad", level="bachelor", teaching_language="english", subject="Electrical Engineering")
+    uio = next(u for u in p["universities"] if u["id"] == "uio")
+    assert "Søknadsweb" in uio["apply_via"] and uio["deadline"].startswith("1 December")
+    assert uio["programmes"]["matches"][0]["name"].startswith("Technology Systems")
+    uib = next(u for u in p["universities"] if u["id"] == "uib")
+    assert uib["subject_mismatch"] and uib["programmes"]["english_count"] == 0
+    assert any("B2" in n for n in uib["programmes"]["notes"])
+    oslomet = next(u for u in p["universities"] if u["id"] == "oslomet")
+    assert oslomet["subject_mismatch"]
+    bi = next(u for u in p["universities"] if u["id"] == "bi")
+    assert bi["subject_mismatch"] and "Business Administration" in bi["programmes"]["notes"][0]
+
+
+def test_deadline_overview_lists_every_university():
+    p = plan(applicant_type="abroad", level="master")
+    ids = [x["id"] for g in p["deadline_overview"] for x in g["universities"]]
+    assert sorted(ids) == sorted(u["id"] for u in p["universities"])
+    dates = [g["date"] for g in p["deadline_overview"]]
+    assert dates == sorted(dates)
+    assert any(len(g["universities"]) > 1 for g in p["deadline_overview"])  # same date grouped together
+
+
+def test_gsu_rule_for_bangladesh_bachelor():
+    p = plan("Bangladesh", applicant_type="abroad", level="bachelor")
+    assert "HSC" in p["gsu"]["country_text"] and p["gsu"]["url"].startswith("https://hkdir.no")
+    assert p["permit"]["udi_country_url"].endswith("c=bgd")
+    assert plan(applicant_type="abroad", level="master")["gsu"] is None
 
 
 def test_phd_has_no_fixed_deadline():
@@ -96,3 +127,11 @@ def test_phd_has_no_fixed_deadline():
 
 def test_city_filter():
     assert [u["id"] for u in plan("Nepal", cities=["Bergen"], applicant_type="abroad")["universities"]] == ["uib"]
+
+
+def test_bachelor_tuition_is_not_the_master_fee():
+    p = plan(applicant_type="abroad", level="bachelor")
+    bi = next(u for u in p["universities"] if u["id"] == "bi")
+    assert bi["tuition"]["amount_nok"] == 144000 and "bachelor" in bi["tuition"]["text"]
+    uio = next(u for u in p["universities"] if u["id"] == "uio")
+    assert uio["tuition"]["amount_nok"] is None
