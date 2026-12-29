@@ -4,6 +4,15 @@
 
 ![StudyPath screenshot](docs/screenshot.png)
 
+**[▶ Try it live](https://studypath-norway.onrender.com)** · first visit can take about a minute while the free server wakes up
+
+## Demo
+
+
+https://github.com/user-attachments/assets/49472d34-641e-43eb-8877-4b528c9c4b73
+
+
+
 ## The problem
 
 Everything a student needs is online, but it is spread across many websites. You have to open every university's page, compare deadlines (OsloMet closes a month before UiO), work out whether your education exempts you from IELTS, check tuition rules that changed in 2023, and then learn how Søknadsweb and the UDI study permit work. It is slow, and one missed detail can cost a whole year.
