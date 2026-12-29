@@ -2,6 +2,7 @@
 
 import json
 import threading
+from collections import OrderedDict
 
 from . import config, planner
 from .tools import ALL_TOOLS
@@ -74,14 +75,20 @@ class MockAgent:
         return "\n".join(lines)
 
 
-_agents: dict[str, object] = {}
+_agents: "OrderedDict[str, object]" = OrderedDict()
 _lock = threading.Lock()
+MAX_SESSIONS = 200  # oldest chats are dropped so memory stays small on a free server
+MAX_TURNS = 30  # messages kept per chat (older ones are trimmed)
 
 
 def get_agent(session_id: str, profile: dict):
     key = session_id
     with _lock:
-        if key not in _agents:
+        if key in _agents:
+            _agents.move_to_end(key)
+        else:
+            while len(_agents) >= MAX_SESSIONS:
+                _agents.popitem(last=False)
             if config.MODEL_PROVIDER == "mock":
                 _agents[key] = MockAgent(profile)
             else:
@@ -101,11 +108,25 @@ def reset_agents():
         _agents.clear()
 
 
+def _is_plain_user_message(msg) -> bool:
+    """A user turn that is text, not a tool result (history must not start with a tool result)."""
+    if not isinstance(msg, dict) or msg.get("role") != "user":
+        return False
+    return not any("toolResult" in b for b in msg.get("content", []))
+
+
 def chat(session_id: str, profile: dict, message: str) -> dict:
     """Run one chat turn. Returns the reply and the tools the agent called."""
     agent = get_agent(session_id, profile)
     if isinstance(agent, MockAgent):
         agent.profile = profile
+    else:
+        # Keep the agent in step with the form, so a changed profile is used in the next answer.
+        agent.system_prompt = SYSTEM_PROMPT.format(profile=json.dumps(profile, ensure_ascii=False))
+        if len(agent.messages) > MAX_TURNS:
+            del agent.messages[: len(agent.messages) - MAX_TURNS]
+            while agent.messages and not _is_plain_user_message(agent.messages[0]):
+                agent.messages.pop(0)
     before = len(agent.messages)
     reply = str(agent(message)).strip()
 

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "intake": "Programmes starting in August",
   "universities": [
     {
@@ -62,7 +62,7 @@
             4,
             15
           ],
-          "results": "8 July",
+          "results": "7 July",
           "url": "https://uio.no/english/studies/admission/master"
         },
         "nordic": {
@@ -72,7 +72,7 @@
             4,
             15
           ],
-          "results": "8 July",
+          "results": "7 July",
           "url": "https://uio.no/english/studies/admission/master"
         }
       },
@@ -222,15 +222,15 @@
       "max_choices": "See programme page",
       "tuition": {
         "amount_nok": null,
-        "text": "See NMBU's tuition fee page. The first year is paid in one instalment shortly after the offer.",
-        "url": "https://nmbu.no/en/node/51497"
+        "text": "English-taught master's in 2027/2028: NOK 80 000 or NOK 150 000 per year, depending on the programme (e.g. Data Science NOK 150 000, International Relations NOK 80 000).",
+        "url": "https://www.nmbu.no/en/studies/tuition-fees"
       },
       "english": {
-        "ielts": null,
-        "toefl": null,
-        "pte": null,
-        "text": "NMBU has a higher English requirement than the national minimum. See NMBU's language requirements page.",
-        "url": "https://nmbu.no/en/node/51497"
+        "ielts": 7.0,
+        "toefl": 92,
+        "pte": 65,
+        "text": "Master's: IELTS Academic 7.0, TOEFL iBT 92 or PTE Academic 65 (higher than the national minimum). Test max 2 years old. IELTS One Skill Retake not accepted.",
+        "url": "https://www.nmbu.no/en/dokumentasjon-av-sprakkunnskaper"
       },
       "documents": [
         "Bachelor's diploma and transcript",
@@ -255,25 +255,34 @@
           "url": "https://nmbu.no/en/node/51497"
         },
         "eu": {
-          "portal_opens": "See page",
-          "deadline": "See NMBU's page (spring application period)",
-          "deadline_month_day": null,
-          "results": "See page",
-          "url": "https://nmbu.no/en/node/51497"
+          "portal_opens": "15 February",
+          "deadline": "15 April (EU citizens who already have their bachelor's can also apply by 1 December)",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "See NMBU's page",
+          "url": "https://www.nmbu.no/en/node/51498"
         },
         "resident": {
-          "portal_opens": "See page",
-          "deadline": "See NMBU's page (spring application period)",
-          "deadline_month_day": null,
-          "results": "See page",
-          "url": "https://nmbu.no/en/node/51497"
+          "portal_opens": "15 February",
+          "deadline": "15 April",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "See NMBU's page",
+          "url": "https://www.nmbu.no/en/node/51498"
         },
         "nordic": {
-          "portal_opens": "See page",
-          "deadline": "See NMBU's page (spring application period)",
-          "deadline_month_day": null,
-          "results": "See page",
-          "url": "https://nmbu.no/en/node/51497"
+          "portal_opens": "15 February",
+          "deadline": "15 April",
+          "deadline_month_day": [
+            4,
+            15
+          ],
+          "results": "See NMBU's page",
+          "url": "https://www.nmbu.no/en/node/51498"
         }
       },
       "bachelor": {
@@ -321,11 +330,11 @@
         "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/tuition-fees/tuition-fee-master-of-science/"
       },
       "english": {
-        "ielts": null,
-        "toefl": null,
-        "pte": null,
-        "text": "See the programme page for BI's English requirement.",
-        "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/how-to-apply-full-time-programmes/"
+        "ielts": 6.5,
+        "toefl": 90,
+        "pte": 62,
+        "text": "Master of Science: IELTS Academic 6.5, TOEFL iBT 90, PTE Academic 62 or C1 Advanced 176. TOEFL code 0529.",
+        "url": "https://www.bi.no/en/programmes-and-individual-courses/admissions/admission-requirements/master-of-science/"
       },
       "documents": [
         "Bachelor's diploma and transcript",
@@ -341,7 +350,7 @@
       "master_deadlines": {
         "abroad": {
           "portal_opens": "See BI's page",
-          "deadline": "1 March",
+          "deadline": "1 March (priority date; BI accepts applications until 1 August while places remain)",
           "deadline_month_day": [
             3,
             1
@@ -351,7 +360,7 @@
         },
         "eu": {
           "portal_opens": "See BI's page",
-          "deadline": "1 March",
+          "deadline": "1 March (priority date; BI accepts applications until 1 August while places remain)",
           "deadline_month_day": [
             3,
             1
@@ -361,7 +370,7 @@
         },
         "resident": {
           "portal_opens": "See BI's page",
-          "deadline": "1 March",
+          "deadline": "1 March (priority date; BI accepts applications until 1 August while places remain)",
           "deadline_month_day": [
             3,
             1
@@ -371,7 +380,7 @@
         },
         "nordic": {
           "portal_opens": "See BI's page",
-          "deadline": "1 March",
+          "deadline": "1 March (priority date; BI accepts applications until 1 August while places remain)",
           "deadline_month_day": [
             3,
             1

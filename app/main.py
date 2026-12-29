@@ -1,9 +1,12 @@
 """FastAPI app: plan API for the web form, the chat endpoint, and the static web app."""
 
 import logging
+import threading
+import time
+from collections import defaultdict, deque
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -13,7 +16,7 @@ from . import agent, config, planner, udi
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("studypath")
 
-app = FastAPI(title="StudyPath Norway", version="0.3.0")
+app = FastAPI(title="StudyPath Norway", version="0.4.0")
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 
@@ -64,15 +67,53 @@ def udi_rules(citizenship: str):
     return udi.country_rules(citizenship)
 
 
+_hits: dict[str, deque] = defaultdict(deque)
+_day = {"date": "", "count": 0}
+_rate_lock = threading.Lock()
+BUSY = "The AI assistant is busy right now. Your plan above still works. Please try the chat again later."
+
+
+def _client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for", "")
+    return fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "unknown")
+
+
+def check_chat_limit(ip: str, now: float | None = None) -> None:
+    """Raise 429 when one visitor, or the whole site, has used up its chat messages."""
+    now = time.time() if now is None else now
+    today = time.strftime("%Y-%m-%d", time.gmtime(now))
+    with _rate_lock:
+        if _day["date"] != today:
+            _day.update(date=today, count=0)
+        if _day["count"] >= config.CHAT_PER_DAY:
+            raise HTTPException(429, "The chat has reached today's limit. Your plan still works. Try again tomorrow.")
+        q = _hits[ip]
+        while q and now - q[0] > 3600:
+            q.popleft()
+        if len(q) >= config.CHAT_PER_HOUR:
+            raise HTTPException(429, "You have sent many messages this hour. Please wait a little and try again.")
+        q.append(now)
+        _day["count"] += 1
+        if len(_hits) > 5000:
+            for k in [k for k, v in _hits.items() if not v or now - v[-1] > 3600]:
+                del _hits[k]
+
+
 @app.post("/api/chat")
-def chat(body: ChatRequest):
+def chat(body: ChatRequest, request: Request):
+    if config.MODEL_PROVIDER != "mock":
+        check_chat_limit(_client_ip(request))
     try:
         return agent.chat(body.session_id, body.profile.model_dump(), body.message)
     except RuntimeError as e:
         raise HTTPException(503, str(e))
-    except Exception:
+    except Exception as e:
+        text = str(e).lower()
+        if "429" in text or "resource_exhausted" in text or "throttl" in text or "quota" in text:
+            log.warning("Model rate limit: %s", e)
+            raise HTTPException(429, BUSY)
         log.exception("Chat failed")
-        raise HTTPException(502, "The AI model did not answer. Check your model settings and try again.")
+        raise HTTPException(502, "The AI model did not answer. Please try again in a moment.")
 
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")

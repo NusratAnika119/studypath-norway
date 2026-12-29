@@ -238,6 +238,7 @@ const UNI_SHORT = { uio: "UiO", oslomet: "OsloMet", uib: "UiB", nmbu: "NMBU", bi
 function programmeList(list, withUni) {
   return `<ul class="prog-list">${list.map((m) => `<li>${link(m.url, m.name)}${withUni ? ` <span class="muted">· ${esc(UNI_SHORT[m.uni] || m.uni)}</span>` : ""}
     ${m.match === "exact" ? `<span class="tag exact">Exact match</span>` : `<span class="tag">Related</span>`}
+    ${m.fee_nok ? `<span class="muted small"> · NOK ${Number(m.fee_nok).toLocaleString("nb-NO")}/year if you pay tuition</span>` : ""}
     ${m.note ? `<div class="muted small">${esc(m.note)}</div>` : ""}</li>`).join("")}</ul>`;
 }
 

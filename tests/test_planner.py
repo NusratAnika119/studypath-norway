@@ -22,7 +22,22 @@ def test_english_exemption_depends_on_where_you_studied():
     assert planner.english_status("usa")["status"] == "likely_exempt"
     assert planner.english_status("Philippines")["status"] == "maybe_exempt"
     e = planner.english_status("Bangladesh", "ielts", 6.0)
-    assert e["status"] == "test_needed" and e["highest_minimum"] == 6.5
+    assert e["status"] == "test_needed" and e["highest_minimum"] == 7.0  # NMBU asks for IELTS 7.0
+    nmbu = next(x for x in e["per_university"] if x["id"] == "nmbu")
+    assert nmbu["minimum"] == 7.0 and nmbu["meets"] is False
+
+
+def test_no_missing_english_or_deadline_values():
+    for u in planner.all_universities():
+        for t in ("ielts", "toefl"):
+            assert u["english"][t], f"{u['id']} {t}"
+        for k, d in u["master_deadlines"].items():
+            assert d["deadline_month_day"], f"{u['id']} {k}"
+
+
+def test_nmbu_programme_fee_shown():
+    m = planner.match_programmes("Data Science", "nmbu")
+    assert m and m[0]["name"] == "Data Science" and m[0]["fee_nok"] == 150000
 
 
 def test_applicant_type_guess():

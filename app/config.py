@@ -18,3 +18,7 @@ GEMINI_MODEL_ID = os.getenv("GEMINI_MODEL_ID", "gemini-3.5-flash-lite")
 
 BEDROCK_MODEL_ID = os.getenv("BEDROCK_MODEL_ID", "global.anthropic.claude-haiku-4-5-20251001-v1:0")
 AWS_REGION = os.getenv("AWS_REGION", "eu-central-1")
+
+# Limits that protect a free AI key when the app is public
+CHAT_PER_HOUR = int(os.getenv("CHAT_PER_HOUR", "20"))  # chat messages per visitor per hour
+CHAT_PER_DAY = int(os.getenv("CHAT_PER_DAY", "300"))  # chat messages for the whole site per day
