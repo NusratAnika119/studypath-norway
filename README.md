@@ -35,6 +35,8 @@ Besides the unit tests, the app was tested by acting as real users (`tests/test_
 | Wants Electrical Engineering as a bachelor's in English | UiO's Technology Systems shows as related, with its own 1 December deadline and fee; the others are marked as not offering it |
 | Lives in Norway | Gets a link to every programme at each university, Norwegian-taught ones too (utdanning.no) |
 | Bachelor's from Bangladesh | Told that HSC alone is not enough (HSC + 1 year of university, GSU list) and given UDI's page for Bangladesh |
+| Applying from Bangladesh, Mexico or Singapore | Told that Denmark represents Norway there: paper form, fee paid to the Danish authorities, plus VFS's service fee |
+| Applying from Nepal, Ghana, Peru… | Shown the VFS centre to use and which Norwegian embassy checks the documents (checked for 34 countries; others get UDI's page for their country) |
 | Several universities share a deadline | All deadlines shown together, grouped by date, soonest first |
 
 ## What it does

@@ -226,5 +226,190 @@
         "url": "https://www.uio.no/english/studies/summerschool/admission/academic-requirements/documentation-requirements/bachelor/bangladesh.html"
       }
     }
+  },
+  "where_to_apply": {
+    "checked": "2026-12-29",
+    "url": "https://www.udi.no/en/contact-us/find-the-correct-embassy-or-police-district/embassies-consulates-and-visa-application-centres-abroad/embassies-residence/?r={code}",
+    "text": "Where you hand in depends on the country you apply from. In most countries you register and pay the fee online in UDI's application portal, then hand in your documents in person at a VFS centre or an embassy. VFS charges its own service fee on top of the UDI fee. In some countries another Nordic country's embassy (often Denmark) receives applications for Norway, and then the form and the fee are different.",
+    "fee_text": "UDI's application fee is about NOK 5 400. If you hand in at a VFS centre you also pay VFS's service fee. Where Denmark represents Norway, you pay the fee to the Danish authorities instead.",
+    "renewal_text": "Once you live in Norway, you renew your permit with UDI and the police in Norway and pay the fee to UDI.",
+    "visa_free_text": "Some applicants who do not need a visa to visit Norway can apply after arriving, but processing then takes longer. Check UDI's page first.",
+    "fees_url": "https://www.udi.no/en/fees",
+    "by_country": {
+      "Bangladesh": {
+        "hand_in": "VFS Global, Denmark Visa Application Centre, Dhaka",
+        "processed_by": "The Danish embassy in Dhaka sends it to UDI",
+        "notes": "Norway is represented by Denmark here, so you cannot use UDI's online form. You hand in a paper application (UDI form GP7028) at the VFS centre for the Danish authorities, and you pay the application fee to the Danish authorities, not to UDI. The Danish embassy sends the case to UDI, which decides. Two fees: the online fee to the Danish embassy (paid at dys.um.dk) and VFS's service fee. Instead, you may apply online through the Norwegian embassy in New Delhi and hand in at a VFS centre in India, Kathmandu or Colombo.",
+        "represented_by": "Denmark",
+        "extra_url": "https://um.dk/bangladesh/en/travel-and-residence/practical-information/"
+      },
+      "Mexico": {
+        "hand_in": "VFS centre for the Danish authorities in Mexico",
+        "processed_by": "The Danish embassy sends it to UDI",
+        "notes": "Norway is represented by Denmark here, so you cannot use UDI's online form. You hand in a paper application (UDI form GP7028) at the VFS centre for the Danish authorities, and you pay the application fee to the Danish authorities, not to UDI. The Danish embassy sends the case to UDI, which decides.",
+        "represented_by": "Denmark"
+      },
+      "Singapore": {
+        "hand_in": "VFS centre for the Danish authorities in Singapore",
+        "processed_by": "The Danish embassy sends it to UDI",
+        "notes": "Norway is represented by Denmark here, so you cannot use UDI's online form. You hand in a paper application (UDI form GP7028) at the VFS centre for the Danish authorities, and you pay the application fee to the Danish authorities, not to UDI. The Danish embassy sends the case to UDI, which decides. Instead, you may apply online through the Norwegian embassy in Bangkok and hand in at one of its VFS centres.",
+        "represented_by": "Denmark"
+      },
+      "Nepal": {
+        "hand_in": "VFS Visa Application Centre, Kathmandu",
+        "processed_by": "Norwegian embassy in New Delhi, India",
+        "notes": ""
+      },
+      "India": {
+        "hand_in": "VFS Visa Application Centres in several Indian cities",
+        "processed_by": "Norwegian embassy in New Delhi",
+        "notes": "VFS service fee in India: about EUR 20, paid at the counter."
+      },
+      "Sri Lanka": {
+        "hand_in": "VFS Visa Application Centre, Colombo",
+        "processed_by": "Norwegian embassy in New Delhi, India",
+        "notes": ""
+      },
+      "Pakistan": {
+        "hand_in": "VFS centres in Pakistan (or in the UAE, Qatar, Saudi Arabia, Algeria or Egypt); book in advance",
+        "processed_by": "Norwegian embassy in Abu Dhabi, UAE",
+        "notes": ""
+      },
+      "Afghanistan": {
+        "hand_in": "VFS centre (see UDI's page)",
+        "processed_by": "Norwegian embassy in Abu Dhabi, UAE; your passport is checked by the embassy in Islamabad, Pakistan",
+        "notes": "Make sure you can legally enter the country where you hand in."
+      },
+      "Egypt": {
+        "hand_in": "VFS centre in Egypt; book in advance",
+        "processed_by": "Norwegian embassy in Abu Dhabi, UAE",
+        "notes": ""
+      },
+      "China": {
+        "hand_in": "VFS centres in Beijing, Guangzhou, Shanghai and other cities",
+        "processed_by": "Norwegian embassy in Beijing",
+        "notes": ""
+      },
+      "Japan": {
+        "hand_in": "VFS Visa Application Centre, Tokyo",
+        "processed_by": "Norwegian embassy in Beijing, China",
+        "notes": ""
+      },
+      "South Korea": {
+        "hand_in": "VFS Visa Application Centre, Seoul",
+        "processed_by": "Norwegian embassy in Beijing, China",
+        "notes": ""
+      },
+      "Philippines": {
+        "hand_in": "VFS centres in Manila or Cebu",
+        "processed_by": "Norwegian embassy in Bangkok, Thailand",
+        "notes": ""
+      },
+      "Vietnam": {
+        "hand_in": "VFS centres in Hanoi or Ho Chi Minh City",
+        "processed_by": "Norwegian embassy in Bangkok, Thailand",
+        "notes": ""
+      },
+      "Indonesia": {
+        "hand_in": "VFS centre, Jakarta",
+        "processed_by": "Norwegian embassy in Bangkok, Thailand",
+        "notes": ""
+      },
+      "Thailand": {
+        "hand_in": "VFS centre, Bangkok",
+        "processed_by": "Norwegian embassy in Bangkok",
+        "notes": ""
+      },
+      "Australia": {
+        "hand_in": "VFS centres in Melbourne, Perth or Sydney",
+        "processed_by": "Norwegian embassy in Bangkok, Thailand",
+        "notes": ""
+      },
+      "Ethiopia": {
+        "hand_in": "VFS centre, Addis Ababa",
+        "processed_by": "Norwegian embassy in Nairobi, Kenya",
+        "notes": ""
+      },
+      "Kenya": {
+        "hand_in": "VFS centre, Nairobi (or Addis Ababa, Dar es Salaam, Kampala)",
+        "processed_by": "Norwegian embassy in Nairobi",
+        "notes": ""
+      },
+      "Uganda": {
+        "hand_in": "VFS centre, Kampala",
+        "processed_by": "Norwegian embassy in Nairobi, Kenya",
+        "notes": ""
+      },
+      "Tanzania": {
+        "hand_in": "VFS centre, Dar es Salaam",
+        "processed_by": "Norwegian embassy in Nairobi, Kenya",
+        "notes": ""
+      },
+      "Ghana": {
+        "hand_in": "VFS centre, Accra",
+        "processed_by": "Norwegian embassy in Nairobi, Kenya",
+        "notes": ""
+      },
+      "Nigeria": {
+        "hand_in": "VFS centres in Abuja or Lagos",
+        "processed_by": "Norwegian embassy in Nairobi, Kenya",
+        "notes": ""
+      },
+      "Malawi": {
+        "hand_in": "VFS centre, Lilongwe",
+        "processed_by": "Norwegian embassy in Pretoria, South Africa",
+        "notes": ""
+      },
+      "South Africa": {
+        "hand_in": "VFS centres in Pretoria or Cape Town",
+        "processed_by": "Norwegian embassy in Pretoria",
+        "notes": ""
+      },
+      "Turkey": {
+        "hand_in": "VFS centre in Türkiye; book in advance",
+        "processed_by": "Norwegian embassy in Ankara",
+        "notes": ""
+      },
+      "Kazakhstan": {
+        "hand_in": "VFS centre in Kazakhstan; book in advance",
+        "processed_by": "Norwegian embassy in Ankara, Türkiye",
+        "notes": ""
+      },
+      "Russia": {
+        "hand_in": "VFS centres in Moscow, St. Petersburg, Murmansk or Arkhangelsk",
+        "processed_by": "See UDI's page",
+        "notes": ""
+      },
+      "United States": {
+        "hand_in": "VFS centres in Chicago, Houston, New York, San Francisco or Washington, D.C.",
+        "processed_by": "Norwegian Consulate General in New York",
+        "notes": ""
+      },
+      "Canada": {
+        "hand_in": "VFS centres in Ottawa or Vancouver",
+        "processed_by": "Norwegian Consulate General in New York, USA",
+        "notes": ""
+      },
+      "Brazil": {
+        "hand_in": "VFS centre, Rio de Janeiro (or Bogotá, Buenos Aires, Santiago)",
+        "processed_by": "Norwegian Consulate General in New York, USA",
+        "notes": ""
+      },
+      "Colombia": {
+        "hand_in": "VFS centre, Bogotá (or Buenos Aires, Rio de Janeiro, Santiago)",
+        "processed_by": "Norwegian Consulate General in New York, USA",
+        "notes": ""
+      },
+      "Peru": {
+        "hand_in": "No centre in Peru: VFS in Santiago, Chile (or Bogotá, Rio de Janeiro, Buenos Aires)",
+        "processed_by": "See UDI's page",
+        "notes": ""
+      },
+      "United Kingdom": {
+        "hand_in": "VFS centres in London or Edinburgh",
+        "processed_by": "Norwegian embassy in London",
+        "notes": ""
+      }
+    }
   }
 }

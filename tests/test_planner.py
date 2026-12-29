@@ -135,3 +135,24 @@ def test_bachelor_tuition_is_not_the_master_fee():
     assert bi["tuition"]["amount_nok"] == 144000 and "bachelor" in bi["tuition"]["text"]
     uio = next(u for u in p["universities"] if u["id"] == "uio")
     assert uio["tuition"]["amount_nok"] is None
+
+
+def test_where_to_apply_bangladesh_goes_through_denmark():
+    p = plan("Bangladesh", applicant_type="abroad", level="master")
+    w = p["permit"]["where"]
+    assert w["represented_by"] == "Denmark" and "Dhaka" in w["hand_in"]
+    assert "GP7028" in w["notes"] and "dys.um.dk" in w["notes"]
+    assert w["url"].endswith("?r=bgd") and "VFS" in w["fee_text"]
+
+
+def test_where_to_apply_nepal_and_unknown_country():
+    w = plan("Nepal", applicant_type="abroad")["permit"]["where"]
+    assert "Kathmandu" in w["hand_in"] and "New Delhi" in w["processed_by"] and w["represented_by"] is None
+    w = plan("Bolivia", applicant_type="abroad")["permit"]["where"]
+    assert w["hand_in"] is None and w["url"]  # no guess: general text and UDI link
+    assert plan("Germany", applicant_type="eu")["permit"]["where"] is None
+
+
+def test_every_where_to_apply_country_is_known():
+    r = planner.rules()["where_to_apply"]["by_country"]
+    assert all(k in planner.countries() for k in r) and len(r) >= 30

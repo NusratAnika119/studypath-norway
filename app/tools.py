@@ -78,7 +78,9 @@ def get_tuition_and_permit_rules(citizenship: str, applicant_type: str = "", per
     r = planner.rules()
     return _json({"fee_status": planner.fee_status(citizenship, at, permit_type, level),
                   "tuition_exemptions": r["tuition_exemptions"],
-                  "permit": planner.permit_status(at, permit_type, level), "checked": r["checked"]})
+                  "permit": planner.permit_status(at, permit_type, level),
+                  "where_to_apply_and_fees": planner.where_to_apply(citizenship) if at == "abroad" else None,
+                  "renewal": r["where_to_apply"]["renewal_text"], "checked": r["checked"]})
 
 
 @tool

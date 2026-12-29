@@ -187,12 +187,22 @@ function permitCard(p) {
   const need = s.needs_study_permit;
   const big = s.headline || (need === true ? "You need a study permit" : need === false ? "No study permit needed" : "Check your permit with UDI");
   const funds = s.funds_per_year_nok
-    ? `<p><b>${nok(s.funds_per_year_nok)} per year</b> for living costs, plus tuition. Application fee about ${nok(s.application_fee_nok)}.</p>` : "";
+    ? `<p><b>${nok(s.funds_per_year_nok)} per year</b> for living costs, plus tuition.</p>` : "";
+  const w = s.where;
+  const where = w ? `<div class="where">
+      <b>Where to apply from ${esc(w.country)}</b>
+      ${w.represented_by ? `<p class="missed">⚠️ Norway is represented by ${esc(w.represented_by)} in ${esc(w.country)}. The form and who you pay are different.</p>` : ""}
+      ${w.hand_in ? `<p><span class="muted small">Hand in:</span> ${esc(w.hand_in)}<br><span class="muted small">Checked by:</span> ${esc(w.processed_by)}</p>` : `<p>${esc(w.text)}</p>`}
+      ${w.notes ? `<p class="small">${esc(w.notes)}</p>` : ""}
+      <p class="small"><b>Fees:</b> ${esc(w.fee_text)} ${link(w.fees_url, "UDI fees")}</p>
+      <p class="small">${esc(w.renewal_text)}</p>
+      <p class="small">${w.url ? link(w.url, "UDI: where to hand in from " + w.country) : ""} ${w.extra_url ? link(w.extra_url, "Embassy page") : ""}</p>
+    </div>` : `<p>Application fee about ${nok(s.application_fee_nok)}.</p>`;
   const udiBtn = s.udi_country_url
     ? `<p class="udi-check">UDI decides every permit. Before you pay any fees, check UDI's page for your citizenship: ${link(s.udi_country_url, "UDI's rules for " + p.citizenship)}</p>
        <button class="ghost-btn no-print" id="udiBtn" type="button">Show UDI's rules here</button><div id="udiBox"></div>` : "";
   return `<div class="sum ${need === true ? "info" : need === false ? "ok" : "warn"}"><h3>Residence and permit</h3>
-    <div class="big">${esc(big)}</div><p>${esc(s.text)}</p>${funds}
+    <div class="big">${esc(big)}</div><p>${esc(s.text)}</p>${funds}${need === true ? where : ""}
     <p class="small">${link(s.url, "Source")} ${link(s.funds_url, "UDI requirements")}</p>${udiBtn}</div>`;
 }
 

@@ -202,6 +202,20 @@ def permit_status(applicant_type: str, permit_type: str = "", level: str = "mast
     return out
 
 
+def where_to_apply(country: str) -> dict:
+    """Where someone applying from this country hands in a residence permit application, and what it costs."""
+    w = rules()["where_to_apply"]
+    name = norm_country(country)
+    code = countries().get(name)
+    own = w["by_country"].get(name)
+    return {"country": name, "text": w["text"], "fee_text": w["fee_text"], "renewal_text": w["renewal_text"],
+            "visa_free_text": w["visa_free_text"], "fees_url": w["fees_url"], "checked": w["checked"],
+            "url": w["url"].format(code=code) if code else None,
+            "hand_in": own["hand_in"] if own else None, "processed_by": own["processed_by"] if own else None,
+            "represented_by": own.get("represented_by") if own else None,
+            "notes": own.get("notes") if own else None, "extra_url": own.get("extra_url") if own else None}
+
+
 def udi_country_url(citizenship: str) -> str | None:
     code = countries().get(norm_country(citizenship))
     return rules()["udi_country_url"].format(code=code) if code else None
@@ -434,6 +448,7 @@ def build_plan(citizenship: str, education_country: str, city_choice: list[str] 
     permit = permit_status(applicant_type, permit_type, level)
     permit["udi_country_url"] = (udi_country_url(citizenship)
                                  if applicant_type == "abroad" and level in ("bachelor", "master") else None)
+    permit["where"] = where_to_apply(citizenship) if applicant_type == "abroad" and level != "single" else None
 
     subject = (subject or "").strip()[:80]
     cards = [_card(u, level, applicant_type, fees, today, subject, teaching_language) for u in unis]

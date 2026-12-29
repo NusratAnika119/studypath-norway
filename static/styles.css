@@ -197,3 +197,5 @@ details ul { margin: 6px 0 0; padding-left: 1.2em; }
 .dl-left { font-size: 12.5px; opacity: .8; margin-left: auto; }
 .dl-note { font-size: 12px; opacity: .75; margin-top: 4px; }
 .udi-check { padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.04); font-size: 13.5px; }
+.where { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,.04); font-size: 13.5px; }
+.where p { margin: 4px 0; }

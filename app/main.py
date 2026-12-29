@@ -16,7 +16,7 @@ from . import agent, config, planner, udi
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("studypath")
 
-app = FastAPI(title="StudyPath Norway", version="0.5.0")
+app = FastAPI(title="StudyPath Norway", version="0.6.0")
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 
